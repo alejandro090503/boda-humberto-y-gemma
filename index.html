@@ -759,7 +759,61 @@ html body .ttl,html body .loc-time,html body .film-t,html body .loc-name{text-sh
 html body #itinerary .flota{--o:.2 !important;opacity:.2}
 html body #location .flota{top:-34px !important;width:30%}
 html body #family .flota{opacity:.28}
+
+/* ══ ELYSIUM V4 · itinerario zigzag, secciones doradas, fondos de margen ══ */
+.s-iti{position:relative;margin-top:26px;text-align:left}
+.s-iti-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.s-iti-svg polyline{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.k-track{stroke:rgba(230,208,150,.25);stroke-width:1}
+.k-glow{stroke:rgba(255,232,170,.35);stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1}
+.k-line{stroke:#FFF1CC;stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:1}
+.s-iti-row{position:relative;min-height:104px;display:flex;align-items:center;padding:8px 0}
+.s-iti-row.s-r{justify-content:flex-end;text-align:right}
+.s-iti-c{width:39%;display:flex;flex-direction:column;gap:2px}
+.s-iti-h{font-family:'Bodoni Moda','Cormorant Garamond',serif;font-weight:500;font-size:30px;line-height:1.05;color:#F3E4B8;font-variant-numeric:lining-nums}
+.s-iti-m{font-family:'Bodoni Moda','Cormorant Garamond',serif;font-style:italic;font-size:14px;color:#C9CDD1}
+.s-iti-e{margin-top:4px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;line-height:1.22;color:#F6F5F2}
+.s-iti-row.is-lit .s-iti-h{color:#FFFDF4;text-shadow:0 0 16px rgba(255,225,150,.65)}
+.s-iti-dot{position:absolute;top:50%;left:45%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#E4C87E 48%,#8E7A48);box-shadow:0 0 0 3px #232527,0 0 0 4px rgba(247,231,206,.55);transition:box-shadow .5s}
+.s-r .s-iti-dot{left:55%}
+.s-iti-row.is-lit .s-iti-dot{box-shadow:0 0 0 3px #232527,0 0 0 4px #FFF4D6,0 0 14px 5px rgba(255,220,140,.7),0 0 30px 9px rgba(228,200,126,.3)}
+.k-head{position:absolute;left:0;top:0;width:130px;height:130px;margin:-65px 0 0 -65px;background:url(assets/flare.webp) center/contain no-repeat;pointer-events:none;opacity:0;z-index:2}
+/* secciones doradas alternadas */
+html body #main-content section#location,html body #main-content section#calendar,html body #main-content section#kids-policy,html body #main-content section#album,html body #main-content section#family{
+  background:linear-gradient(rgba(214,190,128,0),#CDB274 90px,#EBDAAA 45%,#E3CE96 65%,#CDB274 calc(100% - 90px),rgba(214,190,128,0)) !important;padding-top:104px;padding-bottom:104px}
+html body #main-content section#location{background:linear-gradient(rgba(214,190,128,0),#CDB274 90px,#EBDAAA 45%,#E3CE96) !important;padding-bottom:30px}
+html body #main-content section#calendar{background:linear-gradient(#E3CE96,#EBDAAA 40%,#CDB274 calc(100% - 90px),rgba(214,190,128,0)) !important;padding-top:44px}
+html body #location>.ttl,html body #calendar>.ttl,html body #kids-policy>.ttl,html body #album>.ttl,html body #family>.ttl{
+  background:linear-gradient(105deg,#232527,#5B5F63 35%,#232527 55%,#45484B) !important;background-size:240% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;-webkit-text-fill-color:transparent !important;filter:drop-shadow(0 1px 0 rgba(255,250,230,.7))}
+html body #location>.lbl,html body #calendar>.lbl,html body #kids-policy>.lbl,html body #album>.lbl,html body #family>.lbl,html body #family .fam-ttl,html body #main-content section#calendar>p,html body #main-content section#album>p,html body #album .album-aviso,html body #album .album-aviso *{color:#33301F !important;-webkit-text-fill-color:#33301F;text-shadow:0 1px 0 rgba(255,250,230,.55) !important;opacity:1}
+html body #location .gline,html body #calendar .gline,html body #kids-policy .gline,html body #album .gline,html body #family .gline{background:linear-gradient(90deg,transparent,#3A3D40,transparent);box-shadow:none}
+html body #location .loc-card,html body #family .fam-card,html body #kids-policy .kp-card{background:linear-gradient(152deg,#36393C,#26282B) !important;box-shadow:0 18px 34px rgba(70,55,20,.4) !important}
+html body #calendar #calBtn{background:#232527 !important;color:#F3E4B8 !important}
+/* fondos: se ajustan a la sección completa */
+html body .sec-bg{-webkit-mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+.sec-bg::after{display:none}
+.sec-bg i.b{display:none}
+html body .sec-bg i.t,html body #peliculas .sec-bg i.t{height:100%;background-size:100% 100%;opacity:1;-webkit-mask-image:none;mask-image:none}
+html body #lodging .sec-bg i{height:50%;background-size:100% auto;opacity:.5}
+html body #lodging .sec-bg i.t{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+html body #lodging .sec-bg i.b{display:block}
+html body #lodging .sec-bg::after{display:block}
+/* espacio para los márgenes tematizados */
+html body #main-content section#location,html body #main-content section#itinerary,html body #main-content section#kids-policy,html body #main-content section#gifts,html body #main-content section#album,html body #main-content section#family,html body #main-content section#rsvp{padding-left:44px !important;padding-right:44px !important}
+html body #main-content section#countdown,html body #main-content section#itinerary,html body #main-content section#gifts,html body #main-content section#rsvp,html body #main-content section#dresscode{padding-top:104px;padding-bottom:104px}
+/* siluetas y vuelo difuminados */
+html body .flota.lejos{filter:blur(3px)}
+html body .ptero{filter:blur(1.8px);opacity:.42;z-index:-1}
+/* cartelera más separada */
+html body #peliculas .film-rail{gap:68px;padding-left:calc(50% - 105px);padding-right:calc(50% - 105px)}
+html body #peliculas .film{flex-basis:210px}
+
+html body #itinerary .sec-bg i{height:50%;background-size:100% auto}
+html body #itinerary .sec-bg i.b{display:block}
+html body #location>.lbl,html body #calendar>.lbl,html body #kids-policy>.lbl,html body #album>.lbl,html body #family>.lbl,html body #family .fam-ttl{font-weight:600}
+html body #album .btn{color:#232527 !important;-webkit-text-fill-color:#232527;border-color:#232527 !important;opacity:.85}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -900,20 +954,21 @@ html body #family .flota{opacity:.28}
   <span class="lbl">El gran día</span>
   <h2 class="ttl">Itinerario</h2>
   <div class="gline"></div>
-  <div class="timeline" id="tlWrap">
-    <div class="tl-track" id="tlTrack"></div>
-    <div class="tl-row"><div class="tl-t">1:00<br><small>a 1:30</small></div><div class="tl-dot"></div><div><p class="tl-ev">aforo de invitados</p></div></div>
-    <div class="tl-row"><div class="tl-t">1:30<br><small>a 2:00</small></div><div class="tl-dot"></div><div><p class="tl-ev">ceremonia Civil</p></div></div>
-    <div class="tl-row"><div class="tl-t">2:00<br><small>a 2:30</small></div><div class="tl-dot"></div><div><p class="tl-ev">cóctel de bienvenida</p></div></div>
-    <div class="tl-row"><div class="tl-t">2:30<br><small>a 3:00</small></div><div class="tl-dot"></div><div><p class="tl-ev">asignación y entrada de novios</p></div></div>
-    <div class="tl-row"><div class="tl-t">3:00<br><small>a 4:00</small></div><div class="tl-dot"></div><div><p class="tl-ev">Comida</p></div></div>
-    <div class="tl-row"><div class="tl-t">4:00<br><small>a 4:30</small></div><div class="tl-dot"></div><div><p class="tl-ev">Protocolo: brindis,  partida simbólica de pastel, baile de novios, baile con papas, se abre pista de baile.</p></div></div>
-    <div class="tl-row"><div class="tl-t">4:30<br><small>a 8:00</small></div><div class="tl-dot"></div><div><p class="tl-ev">fiesta ameniza dj</p></div></div>
-    <div class="tl-row"><div class="tl-t">8:00<br><small>a 8:30</small></div><div class="tl-dot"></div><div><p class="tl-ev">dinámicas de boda (víboras, ramo y liga)</p></div></div>
-    <div class="tl-row"><div class="tl-t">8:30<br><small>a 9:00</small></div><div class="tl-dot"></div><div><p class="tl-ev">fiesta ameniza dj</p></div></div>
-    <div class="tl-row"><div class="tl-t">9:00<br><small>a 10:00</small></div><div class="tl-dot"></div><div><p class="tl-ev">tornaboda (ameniza mariachi)</p></div></div>
-    <div class="tl-row"><div class="tl-t">10:00<br><small>a 10:30</small></div><div class="tl-dot"></div><div><p class="tl-ev">desaforo</p></div></div>
-  </div>
+  <div class="s-iti" id="sIti">
+      <svg class="s-iti-svg" aria-hidden="true"><polyline class="k-track"/><polyline class="k-glow" pathLength="1"/><polyline class="k-line" pathLength="1"/></svg>
+      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">1:00</span><span class="s-iti-m">a 1:30</span><span class="s-iti-e">aforo de invitados</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">1:30</span><span class="s-iti-m">a 2:00</span><span class="s-iti-e">ceremonia Civil</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">2:00</span><span class="s-iti-m">a 2:30</span><span class="s-iti-e">cóctel de bienvenida</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">2:30</span><span class="s-iti-m">a 3:00</span><span class="s-iti-e">asignación y entrada de novios</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">3:00</span><span class="s-iti-m">a 4:00</span><span class="s-iti-e">Comida</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">4:00</span><span class="s-iti-m">a 4:30</span><span class="s-iti-e">Protocolo: brindis,  partida simbólica de pastel, baile de novios, baile con papas, se abre pista de baile.</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">4:30</span><span class="s-iti-m">a 8:00</span><span class="s-iti-e">fiesta ameniza dj</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">8:00</span><span class="s-iti-m">a 8:30</span><span class="s-iti-e">dinámicas de boda (víboras, ramo y liga)</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">8:30</span><span class="s-iti-m">a 9:00</span><span class="s-iti-e">fiesta ameniza dj</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">9:00</span><span class="s-iti-m">a 10:00</span><span class="s-iti-e">tornaboda (ameniza mariachi)</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">10:00</span><span class="s-iti-m">a 10:30</span><span class="s-iti-e">desaforo</span></div><i class="s-iti-dot"></i></div>
+      <i class="k-head" aria-hidden="true"></i>
+    </div>
 </section>
 
 <!-- ═══════════════ 6. HOSPEDAJE (conservada) ════════ -->
@@ -1283,12 +1338,6 @@ function scrollAnims() {
   gsap.from('#location .loc-card', { opacity:0, y:36, duration:.75, stagger:.14, ease, immediateRender:false, scrollTrigger:{ trigger:'#location', start:'top 78%', once:true } });
   gsap.from(['#calendar .cal-sub','#calBtn'], { opacity:0, y:18, scale:.96, duration:.65, stagger:.14, ease:'back.out(1.3)', immediateRender:false, scrollTrigger:{ trigger:'#calendar', start:'top 84%', once:true } });
 
-  ScrollTrigger.create({ trigger:'#itinerary', start:'top 72%', once:true, onEnter(){
-    const wrap = document.getElementById('tlWrap');
-    gsap.to('#tlTrack', { height: wrap.offsetHeight - 16, duration: 2.2, ease:'power1.inOut' });
-    gsap.from('.tl-row', { opacity:0, x:-18, duration:.55, stagger:.13, ease, delay:.15 });
-    document.querySelectorAll('.tl-dot').forEach((d,i)=>{ setTimeout(()=>d.classList.add('on'), (300+i*130)); });
-  }});
 
   gsap.from('.hotel-card', { opacity:0, y:30, duration:.7, stagger:.14, ease, immediateRender:false, scrollTrigger:{ trigger:'#lodging', start:'top 80%', once:true } });
   gsap.from('.hotels-note', { opacity:0, y:14, duration:.6, ease, immediateRender:false, scrollTrigger:{ trigger:'.hotels-note', start:'top 92%', once:true } });
@@ -2171,19 +2220,14 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
 <script>
 /* ELYSIUM V2: fondos, siluetas y textura del tablero. Si un archivo no existe, se quita solo. */
 (function(){
-  var F={countdown:'countdown',calendar:'countdown',album:'countdown',location:'itinerary',itinerary:'itinerary',lodging:'lodging',dresscode:'lodging',rsvp:'lodging',gifts:'gifts','kids-policy':'family',family:'family',peliculas:'peliculas'};
+  var F={};['countdown','location','calendar','itinerary','lodging','kids-policy','gifts','album','dresscode','family','peliculas','rsvp'].forEach(function(k){F[k]=k});
   function img(src,cls){var i=new Image();i.alt='';i.className=cls||'';i.src=src;return i}
   Object.keys(F).forEach(function(id){var s=document.getElementById(id);if(!s)return;
     var d=document.createElement('div');d.className='sec-bg';
     ['t','b'].forEach(function(c){var e=document.createElement('i');e.className=c;e.style.backgroundImage='url(img/fondos/'+F[id]+'.webp)';d.appendChild(e)});
     s.insertBefore(d,s.firstChild)});
   /* [sección, archivo, lado, top, ancho, opacidad, lejos] */
-  [['countdown','delorean','der','-30px','52%',.6],['location','anillo','izq','10px','40%',.55],
-   ['itinerary','viajeros','der','38%','48%',.4],
-   ['itinerary','mogwai','izq','76%','34%',.55],
-   ['kids-policy','mogwai','der','55%','34%',.5],['gifts','anillo','der','0px','36%',.45,1],
-   ['album','delorean','izq','8%','50%',.4,1],['dresscode','trex','izq','40%','56%',.35],
-   ['family','arbol','der','5%','55%',.4],['rsvp','trex','der','0px','52%',.3,1]
+  [['calendar','delorean','der','18%','48%',.3,1],['kids-policy','anillo','izq','4%','42%',.32,1],['family','arbol','der','2%','50%',.26,1]
   ].forEach(function(a,k){var s=document.getElementById(a[0]);if(!s)return;
     var i=img('img/adornos/'+a[1]+'.webp','flota '+a[2]+(a[6]?' lejos':''));i.loading='lazy';
     i.style.top=a[3];i.style.setProperty('--w',a[4]);i.style.setProperty('--o',a[5]);i.style.setProperty('--d',(-k*1.7)+'s');
@@ -2193,36 +2237,59 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
 })();
 </script>
 <script>
-/* ELYSIUM V3: pterodáctilos que cruzan aleteando (el ala se dobla por franjas) */
+/* ELYSIUM V4: dos pterodáctilos de fondo; solo giran las alas desde el hombro */
 (function(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var src=new Image();src.src='img/adornos/ptero.webp';
   src.onload=function(){
-    var live=[],raf=0,W=src.width,H=src.height,pad=Math.round(H*.35),N=42,cx=.55;
-    /* [sección, altura, ancho px, segundos, desfase, opacidad] */
-    [['countdown','4%',120,13,0,.85],['itinerary','12%',100,15,.45,.7],['itinerary','62%',66,19,.1,.45],['lodging','3%',92,14,.7,.7],['peliculas','5%',104,16,.3,.75],['rsvp','2%',128,13,.6,.8],['rsvp','11%',70,13,.52,.5]].forEach(function(a){
+    var W=src.width,H=src.height,P=90,live=[],raf=0;
+    function capa(polys,quitar){var c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+      function tra(p){x.beginPath();p.forEach(function(q,i){x[i?'lineTo':'moveTo'](q[0],q[1])});x.closePath()}
+      if(quitar){x.drawImage(src,0,0);x.globalCompositeOperation='destination-out';polys.forEach(function(p){tra(p);x.fill()})}
+      else{tra(polys[0]);x.clip();x.drawImage(src,0,0)}return c}
+    var izq=[[0,0],[214,0],[214,100],[196,148],[0,148]], der=[[252,134],[420,134],[420,279],[252,279]];
+    var a1=capa([izq]),a2=capa([der]),cuerpo=capa([[[0,0],[190,0],[190,95],[178,146],[0,146]],[[268,140],[420,140],[420,279],[268,279]]],true);
+    function ala(x,img,px,py,ang){x.save();x.translate(px,P+py);x.rotate(ang);x.translate(-px,-py);x.drawImage(img,0,0);x.restore()}
+    [['lodging','3%',96,17,.15],['rsvp','4%',112,19,.6]].forEach(function(a){
       var s=document.getElementById(a[0]);if(!s)return;
-      var c=document.createElement('canvas');c.className='ptero';c.width=W;c.height=H+pad*2;
-      c.style.top=a[1];c.style.width=a[2]+'px';c.style.opacity=a[5];s.appendChild(c);
+      var c=document.createElement('canvas');c.className='ptero';c.width=W;c.height=H+P*2;c.style.top=a[1];c.style.width=a[2]+'px';s.appendChild(c);
       var o={c:c,x:c.getContext('2d'),w:a[2],dur:a[3],off:a[4],on:false};live.push(o);
       new IntersectionObserver(function(e){o.on=e[0].isIntersecting;if(o.on&&!raf)raf=requestAnimationFrame(tick)},{rootMargin:'100px'}).observe(s);
     });
-    function tick(t){
-      var any=false;t/=1000;
+    function tick(t){var any=false;t/=1000;
       live.forEach(function(o){if(!o.on)return;any=true;
-        var p=(t/o.dur+o.off)%1,span=(o.c.parentNode.clientWidth||375)+o.w*2;
-        var f=t*5.2+o.off*9,flap=Math.sin(f);
-        o.c.style.transform='translate3d('+(p*span-o.w)+'px,'+(Math.sin(p*9)*16-flap*3-p*26)+'px,0) rotate(-4deg)';
-        o.x.clearRect(0,0,W,H+pad*2);
-        for(var i=0;i<N;i++){
-          var u=(i+.5)/N,d=Math.min(1,Math.abs(u-cx)/Math.max(cx,1-cx));
-          var dy=Math.sin(f-d*1.1)*pad*.95*Math.pow(d,1.35),sx=Math.floor(i*W/N),sw=Math.ceil(W/N)+1;
-          sw=Math.min(sw,W-sx);o.x.drawImage(src,sx,0,sw,H,sx,pad+dy,sw,H);
-        }
+        var p=(t/o.dur+o.off)%1,span=(o.c.parentNode.clientWidth||375)+o.w*2,k=Math.sin(t*4.4+o.off*9);
+        o.c.style.transform='translate3d('+(p*span-o.w)+'px,'+(Math.sin(p*7)*14-k*3-p*24)+'px,0)';
+        o.x.clearRect(0,0,W,H+P*2);
+        ala(o.x,a1,205,112,k*.24);ala(o.x,a2,262,145,-k*.24);o.x.drawImage(cuerpo,0,P);
       });
-      raf=any?requestAnimationFrame(tick):0;
-    }
+      raf=any?requestAnimationFrame(tick):0}
   };
+})();
+</script>
+<script>
+/* ELYSIUM V4: zigzag del itinerario con estela guiada por el scroll */
+(function(){
+  var z=document.getElementById('sIti');if(!z)return;
+  var rows=[].slice.call(z.querySelectorAll('.s-iti-row')),L=[].slice.call(z.querySelectorAll('polyline')),head=z.querySelector('.k-head'),pts=[],ac=[0],tot=1,tick=0,
+      quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function geo(){
+    pts=rows.map(function(r){var d=r.querySelector('.s-iti-dot');return [d.offsetLeft+6,r.offsetTop+r.offsetHeight/2]});
+    var t=pts.map(function(p){return p[0]+','+p[1]}).join(' ');L.forEach(function(l){l.setAttribute('points',t)});
+    ac=[0];for(var i=1;i<pts.length;i++)ac.push(ac[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));tot=ac[ac.length-1]||1;upd();
+  }
+  function upd(){
+    tick=0;if(!pts.length)return;
+    var y=innerHeight*.62-z.getBoundingClientRect().top,d=0,x=pts[0][0],yy=pts[0][1];
+    for(var i=1;i<pts.length;i++){var a=pts[i-1],b=pts[i],k=Math.max(0,Math.min(1,(y-a[1])/(b[1]-a[1])));if(y>a[1]){d=ac[i-1]+(ac[i]-ac[i-1])*k;x=a[0]+(b[0]-a[0])*k;yy=a[1]+(b[1]-a[1])*k}}
+    if(quieto)d=tot;
+    L[1].style.strokeDashoffset=L[2].style.strokeDashoffset=1-d/tot;
+    head.style.transform='translate3d('+x+'px,'+yy+'px,0)';head.style.opacity=(!quieto&&d>0&&d<tot)?1:0;
+    rows.forEach(function(r,i){r.classList.toggle('is-lit',quieto||(y>=pts[i][1]-4))});
+  }
+  addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(upd)},{passive:true});
+  addEventListener('resize',geo);
+  if(window.ResizeObserver)new ResizeObserver(geo).observe(z);else setInterval(geo,1500);
 })();
 </script>
 </body>

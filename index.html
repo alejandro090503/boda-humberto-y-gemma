@@ -674,6 +674,65 @@ button#musicBtn.vinyl-btn:not(.vn-js).is-playing .vn-spin{animation:vinylSpin 1.
 @keyframes fxEdge{0%{opacity:0;transform:translate3d(0,0,0)}8%{opacity:1}92%{opacity:1}100%{opacity:0;transform:translate3d(var(--fxw,440px),0,0)}}
 @media (prefers-reduced-motion:reduce){.fx-cover,.fx-edge{display:none}}
 
+
+/* ══ ELYSIUM V2 · plata + oro, fondos uniformes, levitación ══ */
+:root{--oro:linear-gradient(105deg,#9C8247 0%,#D9BF7A 20%,#FFF6D6 34%,#E4C87E 46%,#B1924F 60%,#F3E2AE 76%,#FFFBEA 84%,#B89A58 100%);
+      --plata:linear-gradient(105deg,#9EA3A8 0%,#E9EDF0 30%,#FFFFFF 44%,#B9BFC4 62%,#F4F6F8 80%,#A7ADB2 100%)}
+html,body{background:#232527}
+#main-content{position:relative;isolation:isolate;overflow-x:clip;background:
+  radial-gradient(70% 420px at 85% 900px,rgba(222,193,118,.17),transparent 100%),
+  radial-gradient(75% 460px at 10% 2300px,rgba(205,214,224,.14),transparent 100%),
+  radial-gradient(70% 480px at 90% 3900px,rgba(222,193,118,.15),transparent 100%),
+  radial-gradient(75% 460px at 8% 5400px,rgba(205,214,224,.13),transparent 100%),
+  radial-gradient(70% 480px at 85% 6900px,rgba(222,193,118,.15),transparent 100%),
+  radial-gradient(75% 460px at 15% 8500px,rgba(205,214,224,.13),transparent 100%),
+  #232527}
+html body #main-content section:not(#hero),html body #main-content footer{background:transparent !important;border:0 !important;box-shadow:none !important;position:relative;isolation:isolate}
+html body #countdown::before,html body #location::before,html body #calendar::before,html body #itinerary::before,html body #lodging::before,html body #gifts::before,html body #album::before,html body #family::before,html body #rsvp::before{display:none}
+html body #hero::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:240px;z-index:1;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(35,37,39,0),rgba(35,37,39,.1) 25%,rgba(35,37,39,.5) 55%,rgba(35,37,39,.88) 80%,#232527)}
+#hero .h-cnt,#hero .h-scroll{z-index:3}
+/* fondos de sección (img/fondos/<id>.jpg) con orillas difuminadas */
+.sec-bg{position:absolute;left:0;right:0;top:0;bottom:0;z-index:-2;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.35) 90px,#000 200px,#000 calc(100% - 200px),rgba(0,0,0,.35) calc(100% - 90px),transparent);
+          mask-image:linear-gradient(to bottom,transparent,rgba(0,0,0,.35) 90px,#000 200px,#000 calc(100% - 200px),rgba(0,0,0,.35) calc(100% - 90px),transparent)}
+.sec-bg img{width:100%;height:100%;object-fit:cover;opacity:.55}
+#peliculas .sec-bg img{opacity:.85}
+/* siluetas flotantes (img/adornos/*.png) */
+.flota{position:absolute;z-index:-1;pointer-events:none;width:var(--w,46%);opacity:var(--o,.55);animation:flota 8s ease-in-out infinite;animation-delay:var(--d,0s)}
+.flota.izq{left:-9%}.flota.der{right:-9%}
+.flota.lejos{filter:blur(2px)}
+@keyframes flota{0%,100%{transform:translate3d(0,0,0) rotate(-1.5deg)}50%{transform:translate3d(0,-14px,0) rotate(1.5deg)}}
+/* brillo: oro y plata vivos */
+html body .ttl,html body #location .ttl,html body #itinerary .ttl,html body #rsvp .ttl,html body .loc-time,html body .ft-nms,html body .film-t,html body .loc-name,html body .h-amp{
+  background:var(--oro) !important;background-size:240% 100% !important;-webkit-background-clip:text !important;background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;color:#E4C87E;text-shadow:none !important;
+  filter:drop-shadow(0 0 9px rgba(240,213,140,.45));animation:brillo 5.5s ease-in-out infinite;padding-left:.2em;padding-right:.2em;line-height:1.25}
+html body .ttl{font-weight:500}
+html body .loc-time em{-webkit-text-fill-color:#E4C87E}
+html body .h-name{color:#F7F9FB;text-shadow:0 2px 18px rgba(0,0,0,.6),0 0 14px rgba(235,242,250,.55)}
+html body .lbl,html body .loc-type,html body .film-yr,html body .tl-t,html body .fam-ttl,html body .h-date{color:#F0D796 !important;text-shadow:0 0 12px rgba(240,215,150,.6);opacity:1}
+html body p.loc-addr,html body .film-intro,html body .tc-note,html body .gal-hint{color:#E8ECEF;opacity:1}
+@keyframes brillo{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+html body .gline{box-shadow:0 0 12px 1px rgba(240,215,150,.55)}
+/* tarjetas: filo oro-plata y levitación (propiedad translate: no pisa a GSAP) */
+html body .loc-card,html body .fam-card,html body .kp-card,html body .gf-card,html body .tc,html body .album-qr,html body .film,html body #lodging .gline ~ div:last-of-type,html body #dresscode img,html body #rsvp .gline ~ div,html body .tl-row{
+  animation:levita 6.5s ease-in-out infinite}
+html body .loc-card,html body .fam-card,html body .kp-card,html body .gf-card{border:1px solid rgba(231,205,135,.45) !important;box-shadow:0 20px 40px rgba(0,0,0,.45),0 0 26px rgba(231,205,135,.13),inset 0 1px 0 rgba(235,242,250,.28) !important}
+html body .fam-card:nth-of-type(2n),html body .film:nth-child(2n),html body .tl-row:nth-child(2n){animation-delay:-2.2s}
+html body .gf-card,html body .album-qr,html body .film:nth-child(3n){animation-delay:-4.1s}
+html body .tl-row{animation-duration:8s}
+@keyframes levita{0%,100%{translate:0 0}50%{translate:0 -9px}}
+/* tablero del tiempo con textura (img/tablero.png) */
+.tc{isolation:isolate}
+.tc-tex{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:inherit;z-index:-1}
+.tc.con-tex .tc-screw{display:none}
+/* cartelera: marco de marquesina (img/marco.png) */
+.film-poster{overflow:visible !important}
+.film-poster>img:not(.film-marco){border-radius:3px}
+.film-poster .film-marco{position:absolute;inset:-7%;width:114%;height:114%;object-fit:fill;z-index:3;pointer-events:none}
+#peliculas .film-rail{padding-top:48px}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}}
 </style>
 </head>
 <body>
@@ -982,36 +1041,34 @@ button#musicBtn.vinyl-btn:not(.vn-js).is-playing .vn-spin{animation:vinylSpin 1.
 </section>
 
 <!-- ═══════════════ 12. GALERÍA — CARRUSEL 3D (conservada) ══ -->
-<section id="peliculas" aria-label="Nuestras películas favoritas">
+<section id="peliculas" aria-label="Funciones especiales">
   <div class="gallery-head">
-    <span class="lbl">Funciones especiales</span>
-    <h2 class="ttl">Nuestras Películas Favoritas</h2>
+    <h2 class="ttl">Funciones Especiales</h2>
     <div class="gline"></div>
-    <p class="film-intro">Las historias que vimos una y otra vez,<br>y que hoy nos traen hasta aquí.</p>
   </div>
   <div class="film-rail" id="filmRail">
       <article class="film f-vaf">
-        <div class="film-poster"><img src="img/poster-volver-al-futuro.jpg" alt="Póster de Volver al futuro reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Volver al futuro</span></div>
+        <div class="film-poster"><img class="film-marco" src="img/marco.png" alt="" onerror="this.remove()"><img src="img/poster-volver-al-futuro.jpg" alt="Póster de Volver al futuro reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Volver al futuro</span></div>
         <p class="film-yr">1985</p><h3 class="film-t">Volver al futuro</h3><p class="film-q">Hay fechas que valen un viaje en el tiempo.</p>
       </article>
       <article class="film f-gre">
-        <div class="film-poster"><img src="img/poster-gremlins.jpg" alt="Póster de Gremlins reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Gremlins</span></div>
+        <div class="film-poster"><img class="film-marco" src="img/marco.png" alt="" onerror="this.remove()"><img src="img/poster-gremlins.jpg" alt="Póster de Gremlins reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Gremlins</span></div>
         <p class="film-yr">1984</p><h3 class="film-t">Gremlins</h3><p class="film-q">Tres reglas y un cuidado infinito: así se quiere bien.</p>
       </article>
       <article class="film f-sda">
-        <div class="film-poster"><img src="img/poster-senor-de-los-anillos.jpg" alt="Póster de El Señor de los Anillos reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">El Señor de los Anillos</span></div>
+        <div class="film-poster"><img class="film-marco" src="img/marco.png" alt="" onerror="this.remove()"><img src="img/poster-senor-de-los-anillos.jpg" alt="Póster de El Señor de los Anillos reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">El Señor de los Anillos</span></div>
         <p class="film-yr">2001</p><h3 class="film-t">El Señor de los Anillos</h3><p class="film-q">Un anillo para unirnos a los dos.</p>
       </article>
       <article class="film f-jp">
-        <div class="film-poster"><img src="img/poster-jurassic-park.jpg" alt="Póster de Jurassic Park reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Jurassic Park</span></div>
+        <div class="film-poster"><img class="film-marco" src="img/marco.png" alt="" onerror="this.remove()"><img src="img/poster-jurassic-park.jpg" alt="Póster de Jurassic Park reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Jurassic Park</span></div>
         <p class="film-yr">1993</p><h3 class="film-t">Jurassic Park</h3><p class="film-q">El amor, como la vida, siempre se abre camino.</p>
       </article>
       <article class="film film-own">
-        <div class="film-poster"><img src="img/nosotros.jpg" alt="Humberto y Gemma" loading="eager"><span class="film-badge">Estreno</span></div>
+        <div class="film-poster"><img class="film-marco" src="img/marco.png" alt="" onerror="this.remove()"><img src="img/nosotros.jpg" alt="Humberto y Gemma" loading="eager"><span class="film-badge">Estreno</span></div>
         <p class="film-yr">2027</p><h3 class="film-t">Humberto &amp; Gemma</h3><p class="film-q">Nuestra propia historia. Función única: 23 · 01 · 2027.</p>
       </article>
   </div>
-  <p class="gal-hint">desliza para ver la cartelera</p>
+  <p class="gal-hint">desliza · próximos estrenos</p>
 </section>
 
 <!-- ═══════════════ 13. RSVP ═════════════════════════ -->
@@ -2084,6 +2141,29 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
   sync();
 })();
 
+</script>
+<script>
+/* ELYSIUM V2: fondos, siluetas y textura del tablero. Si un archivo no existe, se quita solo. */
+(function(){
+  var F=['countdown','location','calendar','itinerary','lodging','kids-policy','gifts','album','dresscode','family','peliculas','rsvp'];
+  function img(src,cls){var i=new Image();i.alt='';i.className=cls||'';i.src=src;return i}
+  F.forEach(function(id){var s=document.getElementById(id);if(!s)return;
+    var d=document.createElement('div');d.className='sec-bg';var i=img('img/fondos/'+id+'.jpg');i.loading='lazy';
+    i.onerror=function(){d.remove()};d.appendChild(i);s.insertBefore(d,s.firstChild)});
+  /* [sección, archivo, lado, top, ancho, opacidad, lejos] */
+  [['countdown','delorean','der','-30px','52%',.6],['location','anillo','izq','10px','40%',.55],
+   ['calendar','condensador','der','20px','34%',.5,1],['itinerary','viajeros','der','38%','48%',.4],
+   ['itinerary','mogwai','izq','76%','34%',.55],['lodging','pterodactilo','izq','0px','50%',.5,1],
+   ['kids-policy','mogwai','der','55%','34%',.5],['gifts','anillo','der','0px','36%',.45,1],
+   ['album','delorean','izq','8%','50%',.4,1],['dresscode','trex','izq','40%','56%',.35],
+   ['family','arbol','der','5%','55%',.4],['rsvp','trex','der','0px','52%',.3,1],['rsvp','pterodactilo','izq','62%','40%',.45]
+  ].forEach(function(a,k){var s=document.getElementById(a[0]);if(!s)return;
+    var i=img('img/adornos/'+a[1]+'.png','flota '+a[2]+(a[6]?' lejos':''));i.loading='lazy';
+    i.style.top=a[3];i.style.setProperty('--w',a[4]);i.style.setProperty('--o',a[5]);i.style.setProperty('--d',(-k*1.7)+'s');
+    i.onerror=function(){i.remove()};s.appendChild(i)});
+  var t=document.querySelector('.tc');
+  if(t){var x=img('img/tablero.png','tc-tex');x.onload=function(){t.classList.add('con-tex')};x.onerror=function(){x.remove()};t.insertBefore(x,t.firstChild)}
+})();
 </script>
 </body>
 </html>

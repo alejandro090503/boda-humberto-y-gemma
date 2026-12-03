@@ -723,16 +723,42 @@ html body .fam-card:nth-of-type(2n),html body .film:nth-child(2n),html body .tl-
 html body .gf-card,html body .album-qr,html body .film:nth-child(3n){animation-delay:-4.1s}
 html body .tl-row{animation-duration:8s}
 @keyframes levita{0%,100%{translate:0 0}50%{translate:0 -9px}}
-/* tablero del tiempo con textura (img/tablero.png) */
+/* tablero del tiempo con textura (img/tablero.webp) */
 .tc{isolation:isolate}
 .tc-tex{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;border-radius:inherit;z-index:-1}
 .tc.con-tex .tc-screw{display:none}
-/* cartelera: marco de marquesina (img/marco.png) */
+/* cartelera: marco de marquesina (img/marco.webp) */
 .film-poster{overflow:visible !important}
 .film-poster>img:not(.film-marco){border-radius:3px}
 .film-poster .film-marco{position:absolute;inset:-7%;width:114%;height:114%;object-fit:fill;z-index:3;pointer-events:none}
 #peliculas .film-rail{padding-top:48px}
 @media (prefers-reduced-motion:reduce){*{animation:none !important}}
+
+/* ══ ELYSIUM V3 · fondos 2D, tablero y vuelo ══ */
+html body .sec-bg{-webkit-mask-image:linear-gradient(transparent,#000 50px,#000 calc(100% - 50px),transparent);mask-image:linear-gradient(transparent,#000 50px,#000 calc(100% - 50px),transparent)}
+.sec-bg i{position:absolute;left:0;right:0;height:50%;background-repeat:no-repeat;background-size:100% auto;opacity:.6}
+.sec-bg i.t{top:0;background-position:top;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.sec-bg i.b{bottom:0;background-position:bottom;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+#peliculas .sec-bg i{opacity:.95}
+html body .tc.con-tex{background:none;box-shadow:none;padding:34px 22px 30px;margin-left:-6px;margin-right:-6px}
+.tc.con-tex .tc-tex{filter:drop-shadow(0 18px 26px rgba(0,0,0,.5))}
+.tc.con-tex .tc-d{font-size:17px;padding:5px 4px}
+.tc.con-tex .tc-amber .tc-d{font-size:22px}
+.tc.con-tex .tc-cells{padding-left:3px;padding-right:3px;gap:3px}
+html body .film-poster .film-marco{inset:-8% !important;width:116% !important;height:116% !important}
+html body .film-poster{box-shadow:0 22px 40px rgba(0,0,0,.5)}
+.ptero{position:absolute;left:0;z-index:0;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 8px rgba(235,242,250,.35))}
+
+.sec-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(58% 48% at 50% 50%,rgba(35,37,39,.82),rgba(35,37,39,.45) 65%,transparent 100%)}
+html body .sec-bg i{opacity:.5}
+html body #peliculas .sec-bg i{opacity:.75}
+#peliculas .sec-bg::after{background:linear-gradient(transparent 62%,rgba(35,37,39,.78) 72%,rgba(35,37,39,.78))}
+html body #main-content section p,html body #main-content section h3{text-shadow:0 1px 8px rgba(20,21,22,.95)}
+html body .tl-t,html body .lbl,html body .fam-ttl,html body .film-yr{text-shadow:0 1px 6px #16171a,0 0 12px rgba(240,215,150,.5)}
+html body .ttl,html body .loc-time,html body .film-t,html body .loc-name{text-shadow:none !important}
+html body #itinerary .flota{--o:.2 !important;opacity:.2}
+html body #location .flota{top:-34px !important;width:30%}
+html body #family .flota{opacity:.28}
 </style>
 </head>
 <body>
@@ -1048,23 +1074,23 @@ html body .tl-row{animation-duration:8s}
   </div>
   <div class="film-rail" id="filmRail">
       <article class="film f-vaf">
-        <div class="film-poster"><img class="film-marco" src="img/marco.png" alt="" onerror="this.remove()"><img src="img/poster-volver-al-futuro.jpg" alt="Póster de Volver al futuro reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Volver al futuro</span></div>
+        <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/poster-volver-al-futuro.jpg" alt="Póster de Volver al futuro reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Volver al futuro</span></div>
         <p class="film-yr">1985</p><h3 class="film-t">Volver al futuro</h3><p class="film-q">Hay fechas que valen un viaje en el tiempo.</p>
       </article>
       <article class="film f-gre">
-        <div class="film-poster"><img class="film-marco" src="img/marco.png" alt="" onerror="this.remove()"><img src="img/poster-gremlins.jpg" alt="Póster de Gremlins reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Gremlins</span></div>
+        <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/poster-gremlins.jpg" alt="Póster de Gremlins reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Gremlins</span></div>
         <p class="film-yr">1984</p><h3 class="film-t">Gremlins</h3><p class="film-q">Tres reglas y un cuidado infinito: así se quiere bien.</p>
       </article>
       <article class="film f-sda">
-        <div class="film-poster"><img class="film-marco" src="img/marco.png" alt="" onerror="this.remove()"><img src="img/poster-senor-de-los-anillos.jpg" alt="Póster de El Señor de los Anillos reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">El Señor de los Anillos</span></div>
+        <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/poster-senor-de-los-anillos.jpg" alt="Póster de El Señor de los Anillos reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">El Señor de los Anillos</span></div>
         <p class="film-yr">2001</p><h3 class="film-t">El Señor de los Anillos</h3><p class="film-q">Un anillo para unirnos a los dos.</p>
       </article>
       <article class="film f-jp">
-        <div class="film-poster"><img class="film-marco" src="img/marco.png" alt="" onerror="this.remove()"><img src="img/poster-jurassic-park.jpg" alt="Póster de Jurassic Park reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Jurassic Park</span></div>
+        <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/poster-jurassic-park.jpg" alt="Póster de Jurassic Park reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Jurassic Park</span></div>
         <p class="film-yr">1993</p><h3 class="film-t">Jurassic Park</h3><p class="film-q">El amor, como la vida, siempre se abre camino.</p>
       </article>
       <article class="film film-own">
-        <div class="film-poster"><img class="film-marco" src="img/marco.png" alt="" onerror="this.remove()"><img src="img/nosotros.jpg" alt="Humberto y Gemma" loading="eager"><span class="film-badge">Estreno</span></div>
+        <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/nosotros.jpg" alt="Humberto y Gemma" loading="eager"><span class="film-badge">Estreno</span></div>
         <p class="film-yr">2027</p><h3 class="film-t">Humberto &amp; Gemma</h3><p class="film-q">Nuestra propia historia. Función única: 23 · 01 · 2027.</p>
       </article>
   </div>
@@ -2145,24 +2171,58 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
 <script>
 /* ELYSIUM V2: fondos, siluetas y textura del tablero. Si un archivo no existe, se quita solo. */
 (function(){
-  var F=['countdown','location','calendar','itinerary','lodging','kids-policy','gifts','album','dresscode','family','peliculas','rsvp'];
+  var F={countdown:'countdown',calendar:'countdown',album:'countdown',location:'itinerary',itinerary:'itinerary',lodging:'lodging',dresscode:'lodging',rsvp:'lodging',gifts:'gifts','kids-policy':'family',family:'family',peliculas:'peliculas'};
   function img(src,cls){var i=new Image();i.alt='';i.className=cls||'';i.src=src;return i}
-  F.forEach(function(id){var s=document.getElementById(id);if(!s)return;
-    var d=document.createElement('div');d.className='sec-bg';var i=img('img/fondos/'+id+'.jpg');i.loading='lazy';
-    i.onerror=function(){d.remove()};d.appendChild(i);s.insertBefore(d,s.firstChild)});
+  Object.keys(F).forEach(function(id){var s=document.getElementById(id);if(!s)return;
+    var d=document.createElement('div');d.className='sec-bg';
+    ['t','b'].forEach(function(c){var e=document.createElement('i');e.className=c;e.style.backgroundImage='url(img/fondos/'+F[id]+'.webp)';d.appendChild(e)});
+    s.insertBefore(d,s.firstChild)});
   /* [sección, archivo, lado, top, ancho, opacidad, lejos] */
   [['countdown','delorean','der','-30px','52%',.6],['location','anillo','izq','10px','40%',.55],
-   ['calendar','condensador','der','20px','34%',.5,1],['itinerary','viajeros','der','38%','48%',.4],
-   ['itinerary','mogwai','izq','76%','34%',.55],['lodging','pterodactilo','izq','0px','50%',.5,1],
+   ['itinerary','viajeros','der','38%','48%',.4],
+   ['itinerary','mogwai','izq','76%','34%',.55],
    ['kids-policy','mogwai','der','55%','34%',.5],['gifts','anillo','der','0px','36%',.45,1],
    ['album','delorean','izq','8%','50%',.4,1],['dresscode','trex','izq','40%','56%',.35],
-   ['family','arbol','der','5%','55%',.4],['rsvp','trex','der','0px','52%',.3,1],['rsvp','pterodactilo','izq','62%','40%',.45]
+   ['family','arbol','der','5%','55%',.4],['rsvp','trex','der','0px','52%',.3,1]
   ].forEach(function(a,k){var s=document.getElementById(a[0]);if(!s)return;
-    var i=img('img/adornos/'+a[1]+'.png','flota '+a[2]+(a[6]?' lejos':''));i.loading='lazy';
+    var i=img('img/adornos/'+a[1]+'.webp','flota '+a[2]+(a[6]?' lejos':''));i.loading='lazy';
     i.style.top=a[3];i.style.setProperty('--w',a[4]);i.style.setProperty('--o',a[5]);i.style.setProperty('--d',(-k*1.7)+'s');
     i.onerror=function(){i.remove()};s.appendChild(i)});
   var t=document.querySelector('.tc');
-  if(t){var x=img('img/tablero.png','tc-tex');x.onload=function(){t.classList.add('con-tex')};x.onerror=function(){x.remove()};t.insertBefore(x,t.firstChild)}
+  if(t){var x=img('img/tablero.webp','tc-tex');x.onload=function(){t.classList.add('con-tex')};x.onerror=function(){x.remove()};t.insertBefore(x,t.firstChild)}
+})();
+</script>
+<script>
+/* ELYSIUM V3: pterodáctilos que cruzan aleteando (el ala se dobla por franjas) */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var src=new Image();src.src='img/adornos/ptero.webp';
+  src.onload=function(){
+    var live=[],raf=0,W=src.width,H=src.height,pad=Math.round(H*.35),N=42,cx=.55;
+    /* [sección, altura, ancho px, segundos, desfase, opacidad] */
+    [['countdown','4%',120,13,0,.85],['itinerary','12%',100,15,.45,.7],['itinerary','62%',66,19,.1,.45],['lodging','3%',92,14,.7,.7],['peliculas','5%',104,16,.3,.75],['rsvp','2%',128,13,.6,.8],['rsvp','11%',70,13,.52,.5]].forEach(function(a){
+      var s=document.getElementById(a[0]);if(!s)return;
+      var c=document.createElement('canvas');c.className='ptero';c.width=W;c.height=H+pad*2;
+      c.style.top=a[1];c.style.width=a[2]+'px';c.style.opacity=a[5];s.appendChild(c);
+      var o={c:c,x:c.getContext('2d'),w:a[2],dur:a[3],off:a[4],on:false};live.push(o);
+      new IntersectionObserver(function(e){o.on=e[0].isIntersecting;if(o.on&&!raf)raf=requestAnimationFrame(tick)},{rootMargin:'100px'}).observe(s);
+    });
+    function tick(t){
+      var any=false;t/=1000;
+      live.forEach(function(o){if(!o.on)return;any=true;
+        var p=(t/o.dur+o.off)%1,span=(o.c.parentNode.clientWidth||375)+o.w*2;
+        var f=t*5.2+o.off*9,flap=Math.sin(f);
+        o.c.style.transform='translate3d('+(p*span-o.w)+'px,'+(Math.sin(p*9)*16-flap*3-p*26)+'px,0) rotate(-4deg)';
+        o.x.clearRect(0,0,W,H+pad*2);
+        for(var i=0;i<N;i++){
+          var u=(i+.5)/N,d=Math.min(1,Math.abs(u-cx)/Math.max(cx,1-cx));
+          var dy=Math.sin(f-d*1.1)*pad*.95*Math.pow(d,1.35),sx=Math.floor(i*W/N),sw=Math.ceil(W/N)+1;
+          sw=Math.min(sw,W-sx);o.x.drawImage(src,sx,0,sw,H,sx,pad+dy,sw,H);
+        }
+      });
+      raf=any?requestAnimationFrame(tick):0;
+    }
+  };
 })();
 </script>
 </body>

@@ -812,6 +812,23 @@ html body #itinerary .sec-bg i{height:50%;background-size:100% auto}
 html body #itinerary .sec-bg i.b{display:block}
 html body #location>.lbl,html body #calendar>.lbl,html body #kids-policy>.lbl,html body #album>.lbl,html body #family>.lbl,html body #family .fam-ttl{font-weight:600}
 html body #album .btn{color:#232527 !important;-webkit-text-fill-color:#232527;border-color:#232527 !important;opacity:.85}
+
+/* ══ ELYSIUM V5 · marcos temáticos ══ */
+html body #itinerary .sec-bg i{height:100%;background-size:100% 100%}
+html body #itinerary .sec-bg i.b{display:none}
+html body #itinerary .sec-bg i.t{-webkit-mask-image:none;mask-image:none}
+html body #main-content section#countdown{padding-bottom:140px}
+html body #main-content section#kids-policy{padding-bottom:140px}
+html body #main-content section#family{padding-top:134px;padding-bottom:150px}
+html body #main-content section#peliculas{padding-top:120px;padding-bottom:180px}
+html body #main-content section#rsvp{padding-bottom:140px}
+html body #main-content section#dresscode{padding-bottom:120px}
+html body #main-content section#location{padding-top:116px}
+
+html body #main-content section#countdown{padding-top:160px}
+html body #main-content section#peliculas{padding-top:158px}
+html body #main-content section#family{padding-top:158px}
+html body #main-content section#kids-policy{padding-bottom:200px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&display=swap" rel="stylesheet">
 </head>
@@ -2227,7 +2244,7 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
     ['t','b'].forEach(function(c){var e=document.createElement('i');e.className=c;e.style.backgroundImage='url(img/fondos/'+F[id]+'.webp)';d.appendChild(e)});
     s.insertBefore(d,s.firstChild)});
   /* [sección, archivo, lado, top, ancho, opacidad, lejos] */
-  [['calendar','delorean','der','18%','48%',.3,1],['kids-policy','anillo','izq','4%','42%',.32,1],['family','arbol','der','2%','50%',.26,1]
+  [['calendar','delorean','der','18%','48%',.3,1],['family','arbol','der','2%','50%',.26,1]
   ].forEach(function(a,k){var s=document.getElementById(a[0]);if(!s)return;
     var i=img('img/adornos/'+a[1]+'.webp','flota '+a[2]+(a[6]?' lejos':''));i.loading='lazy';
     i.style.top=a[3];i.style.setProperty('--w',a[4]);i.style.setProperty('--o',a[5]);i.style.setProperty('--d',(-k*1.7)+'s');

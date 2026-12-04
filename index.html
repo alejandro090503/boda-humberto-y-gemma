@@ -834,7 +834,11 @@ html body #main-content section#family:not(#hero){padding-top:244px !important}
 html body #main-content section#kids-policy:not(#hero){padding-top:286px !important}
 html body #main-content section#location:not(#hero){padding-bottom:286px !important}
 html body #main-content section#album:not(#hero){padding-bottom:252px !important}
-html body #main-content section#gifts:not(#hero){padding-top:128px !important}
+/* ELYSIUM V10: aire para las siluetas, fuera del texto */
+html body #main-content section#countdown:not(#hero){padding-bottom:214px !important}
+html body #main-content section#itinerary:not(#hero){padding-top:210px !important}
+html body #main-content section#rsvp:not(#hero){padding-bottom:170px !important}
+html body #main-content section#location:not(#hero){padding-top:262px !important}
 @media (prefers-reduced-motion:reduce){.foto-bg i{animation:none !important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&display=swap" rel="stylesheet">
@@ -2291,14 +2295,15 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
     var p=T[id].split(' '),d=document.createElement('div');d.className='ink-bg '+p.slice(1).join(' ');d.setAttribute('aria-hidden','true');
     var i=document.createElement('i');i.style.backgroundImage='url(img/ink/'+p[0]+'.webp)';d.appendChild(i);s.insertBefore(d,s.firstChild);io.observe(s)});
   /* ELYSIUM V8 · siluetas pop: [sección, nombre, estilo, restaurada]. Las de Gemini entran con _src/siluetas.py */
-  var NUEVAS={};
-  [['countdown','condensador','top:26px;right:-34px;width:46%;opacity:.26',0],
-   ['calendar','delorean','bottom:104px;right:-12px;width:70%;opacity:.62',1],
-   ['lodging','castillo','bottom:0;left:0;width:100%;opacity:.3',0],
-   ['gifts','mogwai','top:22px;left:-14px;width:31%;opacity:.42',1],
-   ['dresscode','trex','bottom:2px;right:-70px;width:78%;opacity:.34',1],
+  var NUEVAS={anillo:1,castillo:1,delorean:1,mogwai:1,reloj:1,trex:1};
+  [['countdown','delorean','bottom:10px;right:-30px;width:88%;opacity:.18',0],
+   ['calendar','anillo','bottom:92px;right:-52px;width:54%;opacity:.18',0],
+   ['itinerary','trex','top:34px;right:-34px;width:96%;opacity:.17',0],
+   ['location','castillo','top:88px;left:3%;width:94%;opacity:.24',0],
+   ['gifts','condensador','top:22px;left:-20px;width:36%;opacity:.18',0],
+   ['dresscode','reloj','bottom:0;right:-34px;width:40%;opacity:.18',0],
    ['peliculas','viajeros','bottom:4px;right:-18px;width:74%;opacity:.4',1],
-   ['rsvp','anillo','top:-62px;right:-128px;width:60%;opacity:.34',1],
+   ['rsvp','mogwai','bottom:6px;right:-26px;width:52%;opacity:.15',0],
    ['footer','arbol','top:6px;left:13%;width:74%;opacity:.2',1]
   ].forEach(function(a,k){var s=$(a[0]);if(!s||!(a[3]||NUEVAS[a[1]]))return;var i=new Image();i.alt='';i.className='sil';i.decoding='async';
     i.style.cssText=a[2]+';animation-delay:'+(-k*1.6)+'s';i.src='img/sil/'+a[1]+(NUEVAS[a[1]]?'-g':'')+'.webp';i.onerror=function(){i.remove()};s.appendChild(i);io.observe(s)});

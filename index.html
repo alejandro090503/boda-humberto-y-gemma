@@ -844,6 +844,26 @@ html body #main-content section#itinerary:not(#hero){padding-top:210px !importan
 html body #main-content section#rsvp:not(#hero){padding-bottom:170px !important}
 html body #main-content section#location:not(#hero){padding-top:262px !important}
 @media (prefers-reduced-motion:reduce){.foto-bg i{animation:none !important}}
+
+/* ══ ELYSIUM V12 · portada dentro del portal ══ */
+html body #hero .h-bg{top:0;bottom:0}
+html body #hero .h-bg img{object-position:50% 50%;animation:heroPortal 14s ease-in-out infinite alternate;transform-origin:50% 45%}
+@keyframes heroPortal{from{transform:scale(1)}to{transform:scale(1.035)}}
+html body #hero .h-ov{background:radial-gradient(52% 28% at 50% 45%,rgba(9,11,16,.35),transparent 100%)}
+html body #hero::after{height:120px;background:linear-gradient(to bottom,rgba(18,21,28,0),rgba(18,21,28,.45) 50%,#12151C)}
+html body #hero{padding:0 28px}
+html body #hero .lp-niebla{opacity:.14}
+html body #hero .h-cnt{margin-top:-9svh}
+html body #hero canvas.an-hero{width:min(128px,16svh) !important;height:auto !important}
+html body #hero .h-we{margin-top:2px}
+html body #hero .h-div{margin:min(10px,1.2svh) 0 0}
+html body #hero .h-name{font-size:min(54px,7.2svh,14.6vw);line-height:1.08}
+html body #hero .h-amp-clip{margin:0}
+html body #hero .h-amp{font-size:min(34px,4.4svh);line-height:1.15}
+html body #hero #hLine{margin-top:min(12px,1.4svh) !important}
+html body #hero .h-date-wrap{margin-top:min(12px,1.5svh)}
+html body #hero .h-date{font-size:12px;letter-spacing:5px}
+@media (prefers-reduced-motion:reduce){html body #hero .h-bg img{animation:none !important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&display=swap" rel="stylesheet">
 </head>
@@ -876,7 +896,7 @@ html body #main-content section#location:not(#hero){padding-top:262px !important
 <!-- ═══════════════ 1. HERO ════════════════════════════ -->
 <section id="hero">
   <div class="h-bg" id="heroBg">
-    <img src="img/hero-fondo.webp" alt="" loading="eager" id="heroPic">
+    <img src="img/hero-fondo.webp?v=2" alt="" loading="eager" id="heroPic">
   </div>
   <div class="h-ov"></div>
   <div class="h-frame"></div>

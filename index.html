@@ -655,19 +655,31 @@ html,body{background:#12151C}
 html body #main-content section:not(#hero),html body #main-content footer{background:transparent !important;border:0 !important;box-shadow:none !important;position:relative;isolation:isolate}
 html body #countdown::before,html body #location::before,html body #calendar::before,html body #itinerary::before,html body #lodging::before,html body #gifts::before,html body #album::before,html body #family::before,html body #rsvp::before{display:none}
 
-/* ── tintas en movimiento, difuminadas arriba y abajo ── */
-.ink-bg{position:absolute;inset:0;z-index:-3;pointer-events:none;overflow:hidden;
-  -webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.4) 70px,#000 190px,#000 calc(100% - 190px),rgba(0,0,0,.4) calc(100% - 70px),transparent);
-          mask-image:linear-gradient(transparent,rgba(0,0,0,.4) 70px,#000 190px,#000 calc(100% - 190px),rgba(0,0,0,.4) calc(100% - 70px),transparent)}
-.ink-bg i{position:absolute;inset:-7%;background:center/cover no-repeat;transform:scale(1.05)}
-.ink-bg.fx i{scale:-1 1}.ink-bg.fy i{scale:1 -1}
-.ink-bg.on i{animation:inkA 20s ease-in-out infinite alternate}
-.ink-bg.v2.on i{animation-name:inkB;animation-delay:-6s}
-.ink-bg.v3.on i{animation-direction:alternate-reverse;animation-delay:-11s}
-.ink-bg.v4.on i{animation-name:inkB;animation-direction:alternate-reverse;animation-delay:-15s}
-@keyframes inkA{from{transform:translate3d(-3%,-1.5%,0) scale(1.03) rotate(-1.2deg)}to{transform:translate3d(3%,2%,0) scale(1.15) rotate(1.2deg)}}
-@keyframes inkB{from{transform:translate3d(2.5%,2.5%,0) scale(1.05) rotate(1.2deg)}to{transform:translate3d(-3%,-2%,0) scale(1.16) rotate(-1.2deg)}}
-#peliculas .ink-bg i{filter:brightness(.72)}
+/* ── ELYSIUM V11 · mesh de esferas oro y plata (sin líneas) ── */
+.mesh-bg{position:absolute;inset:0;z-index:-4;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,#000 170px,#000 calc(100% - 170px),transparent);mask-image:linear-gradient(transparent,#000 170px,#000 calc(100% - 170px),transparent)}
+.mesh-bg i{position:absolute;inset:-9%;--o:201,165,90;--p:190,198,212;--z:78,92,132;--fo:.30;--fp:.20;--fz:.34}
+section.iv .mesh-bg i{--z:255,255,255;--p:140,152,180;--fo:.34;--fp:.28;--fz:.9}
+.mesh-bg.m1 i{background:radial-gradient(250px 270px at 6% 22%,rgba(var(--o),var(--fo)),transparent 100%),radial-gradient(270px 300px at 98% 52%,rgba(var(--p),var(--fp)),transparent 100%),radial-gradient(310px 280px at 28% 82%,rgba(var(--z),var(--fz)),transparent 100%)}
+.mesh-bg.m2 i{background:radial-gradient(260px 280px at 96% 18%,rgba(var(--o),var(--fo)),transparent 100%),radial-gradient(290px 310px at 2% 56%,rgba(var(--z),var(--fz)),transparent 100%),radial-gradient(230px 250px at 82% 84%,rgba(var(--p),var(--fp)),transparent 100%)}
+.mesh-bg.m3 i{background:radial-gradient(270px 250px at 10% 16%,rgba(var(--p),var(--fp)),transparent 100%),radial-gradient(330px 320px at 62% 46%,rgba(var(--z),var(--fz)),transparent 100%),radial-gradient(280px 270px at 92% 80%,rgba(var(--o),var(--fo)),transparent 100%)}
+.mesh-bg.m4 i{background:radial-gradient(250px 270px at 90% 30%,rgba(var(--p),var(--fp)),transparent 100%),radial-gradient(300px 300px at 8% 74%,rgba(var(--o),var(--fo)),transparent 100%),radial-gradient(260px 260px at 20% 14%,rgba(var(--z),var(--fz)),transparent 100%)}
+.mesh-bg.on i{animation:meshA 22s ease-in-out infinite alternate}
+.mesh-bg.m2.on i,.mesh-bg.m4.on i{animation-direction:alternate-reverse;animation-delay:-9s}
+@keyframes meshA{from{transform:translate3d(-4%,-2%,0) scale(1.02)}to{transform:translate3d(4%,2.5%,0) scale(1.12)}}
+/* las estelas del contador: salen del horizonte y pasan junto al invitado */
+.foto-bg.fiush i{animation:none !important}
+.foto-bg b,.foto-bg u{position:absolute;inset:0;pointer-events:none;opacity:0;transform-origin:53.5% 67.9%}
+.foto-bg b{background:url(img/fondos/estelas-luz.webp) 53.5% 67.9%/cover no-repeat;transform:scale(.02);
+  -webkit-mask-image:radial-gradient(54% 36% at 53.5% 67.9%,#000 46%,transparent 100%);mask-image:radial-gradient(54% 36% at 53.5% 67.9%,#000 46%,transparent 100%)}
+.foto-bg u{text-decoration:none;background:radial-gradient(150px 74px at 53.5% 67.9%,rgba(255,244,214,.95),rgba(255,208,120,.4) 38%,transparent 100%)}
+.foto-bg.fiush.on b{animation:fiush 4.4s infinite}
+.foto-bg.fiush.on b+b{animation-name:fiush2;animation-delay:.55s}
+.foto-bg.fiush.on u{animation:fiushLuz 4.4s ease-out infinite}
+@keyframes fiush{0%{transform:scale(.02);opacity:0;animation-timing-function:cubic-bezier(.6,0,.2,1)}5%{opacity:1}30%{transform:scale(1);opacity:1;animation-timing-function:ease-in}68%{transform:scale(1.07);opacity:.7}92%,100%{transform:scale(1.34);opacity:0}}
+@keyframes fiush2{0%{transform:scale(.02);opacity:0;animation-timing-function:cubic-bezier(.55,0,.35,1)}6%{opacity:.9}36%{transform:scale(1.75);opacity:0}100%{transform:scale(1.75);opacity:0}}
+@keyframes fiushLuz{0%{transform:scale(.2);opacity:0}7%{transform:scale(1.25);opacity:1}32%{transform:scale(.9);opacity:.35}100%{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.mesh-bg i{animation:none !important}.foto-bg b{opacity:1;transform:none}.foto-bg b+b,.foto-bg u{display:none}}
 
 /* ── siluetas pop: pocas, grandes, fuera de foco ── */
 .sil{position:absolute;z-index:-2;pointer-events:none;height:auto;max-width:none}
@@ -742,12 +754,6 @@ html body .tc.con-tex{background:none;box-shadow:none;padding:34px 22px 30px;mar
 .tc.con-tex .tc-d{font-size:17px;padding:5px 4px}
 .tc.con-tex .tc-amber .tc-d{font-size:22px}
 .tc.con-tex .tc-cells{padding-left:3px;padding-right:3px;gap:3px}
-.estela{position:relative;height:46px;margin:14px -22px 0}
-.estela i{position:absolute;left:0;right:0;height:9px;top:11px;transform-origin:0 50%;transform:scaleX(0);opacity:0;filter:blur(2.5px);
-  background:linear-gradient(90deg,transparent,rgba(255,110,20,.55) 25%,#FFB347 55%,#FFF2C8 74%,rgba(150,220,255,.9) 86%,transparent)}
-.estela i+i{top:28px}
-.estela.go i{animation:estela 5.5s cubic-bezier(.2,.7,.2,1) infinite}
-@keyframes estela{0%{transform:scaleX(0);opacity:0}8%{opacity:1}28%{transform:scaleX(1);opacity:1}70%,100%{transform:scaleX(1);opacity:0}}
 
 /* ── itinerario zigzag ── */
 .s-iti{position:relative;margin-top:26px;text-align:left}
@@ -777,7 +783,7 @@ html body .tl-row{animation-duration:8s}
 .film-poster>img:not(.film-marco){border-radius:3px}
 html body .film-poster{box-shadow:0 22px 40px rgba(0,0,0,.55),0 0 34px rgba(255,214,130,.18)}
 html body .film-poster .film-marco{position:absolute;inset:-8% !important;width:116% !important;height:116% !important;object-fit:fill;z-index:3;pointer-events:none}
-html body .film-ph{flex-direction:column;gap:14px;padding:34px 26px;background:var(--tinte),url(img/ink/n-corner.webp) center/cover;overflow:hidden}
+html body .film-ph{flex-direction:column;gap:14px;padding:34px 26px;background:var(--tinte),radial-gradient(120% 70% at 12% 10%,rgba(201,165,90,.28),transparent 62%),radial-gradient(110% 70% at 95% 92%,rgba(190,198,212,.22),transparent 64%) #12151C;overflow:hidden}
 .film-ph::before{content:'';position:absolute;inset:15px;border:1px solid rgba(240,214,142,.8);box-shadow:inset 0 0 0 4px rgba(0,0,0,.18),inset 0 0 0 5px rgba(223,225,231,.35)}
 .film-ph::after{content:'✦';position:absolute;bottom:30px;left:0;right:0;font-size:15px;color:#F0D68E;text-shadow:0 0 10px #FFD982}
 .f-vaf{--tinte:radial-gradient(90% 50% at 50% 100%,rgba(255,126,36,.8),transparent 70%),radial-gradient(90% 60% at 50% 0,rgba(40,78,170,.75),transparent 72%)}
@@ -796,7 +802,7 @@ html body .h-city{color:#EEF0F3 !important;text-shadow:0 1px 8px #090A0D}
 html body .ft-dt,html body .h-date{color:#FFEDBB !important;text-shadow:0 0 4px #090A0D,0 0 10px #090A0D,0 0 14px rgba(255,220,140,.5) !important}
 html body .ft-note,html body .el-credit{color:#EEF0F3 !important;text-shadow:0 1px 8px #090A0D}
 html body .gf-nt,html body .kp-note{color:#F4DC9C !important}
-@media (prefers-reduced-motion:reduce){*{animation:none !important}.estela i{transform:none;opacity:.6}}
+@media (prefers-reduced-motion:reduce){*{animation:none !important}}
 
 
 /* ══ ELYSIUM V8 · oro y plata metálica, ambos protagonistas ══ */
@@ -814,10 +820,8 @@ html body #main-content section.iv-b:not(#hero){background:linear-gradient(#F7F6
 .k-track{stroke:rgba(214,224,242,.45)}
 .s-r .s-iti-dot{background:radial-gradient(circle at 35% 30%,#fff,#C9D2E0 48%,#6C768A)}
 html body .h-name{color:#FBFCFF;text-shadow:0 2px 20px rgba(0,0,0,.65),0 0 16px rgba(220,230,250,.75),0 0 34px rgba(255,220,140,.35)}
-#itinerary .ink-bg i,#lodging .ink-bg i{opacity:.55}#rsvp .ink-bg i,#album .ink-bg i{opacity:.72}#footer .ink-bg i,#countdown .ink-bg i{opacity:.82}
 html body #main-content section.iv-t:not(#hero){padding-bottom:88px !important}section.iv-b{padding-top:20px !important}
 html body #main-content section.iv .loc-card,html body #main-content section.iv .kp-card{box-shadow:0 14px 26px rgba(14,18,30,.34),0 0 24px rgba(210,222,246,.2),inset 0 1px 0 rgba(255,255,255,.55) !important}
-#itinerary .ink-bg i{opacity:.62}
 html body #main-content section.iv-t:not(#hero){padding-top:178px !important;background:linear-gradient(rgba(40,46,60,0) 0,rgba(40,46,60,.1) 22px,rgba(48,55,72,.34) 46px,rgba(82,91,110,.72) 74px,#B3BAC6 106px,#E9E4D6 140px,#F7F6F4 184px) !important}
 html body #main-content section.iv-b:not(#hero){padding-bottom:184px !important;background:linear-gradient(#F7F6F4 calc(100% - 184px),#E9E4D6 calc(100% - 140px),#B3BAC6 calc(100% - 106px),rgba(82,91,110,.72) calc(100% - 74px),rgba(48,55,72,.34) calc(100% - 46px),rgba(40,46,60,.1) calc(100% - 22px),rgba(40,46,60,0) 100%) !important}
 @media (prefers-reduced-motion:reduce){.sil{animation:none !important}}
@@ -872,7 +876,7 @@ html body #main-content section#location:not(#hero){padding-top:262px !important
 <!-- ═══════════════ 1. HERO ════════════════════════════ -->
 <section id="hero">
   <div class="h-bg" id="heroBg">
-    <img src="img/ink/n-hero.webp" alt="" loading="eager" id="heroPic">
+    <img src="img/hero-fondo.webp" alt="" loading="eager" id="heroPic">
   </div>
   <div class="h-ov"></div>
   <div class="h-frame"></div>
@@ -940,7 +944,6 @@ html body #main-content section#location:not(#hero){padding-top:262px !important
       <p class="tc-plate">TIME REMAINING</p>
     </div>
   </div>
-  <div class="estela" aria-hidden="true"><i></i><i></i></div>
   <p class="tc-note">Nuestro destino ya está fijado.<br>Solo faltas tú a bordo.</p>
 </section>
 
@@ -2282,18 +2285,16 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
 })();
 </script>
 <script>
-/* ELYSIUM V6: tintas estilo Lekshmy, ramas, tablero y estela */
+/* ELYSIUM V6: mesh, siluetas y tablero */
 (function(){
   function $(id){return document.getElementById(id)}
-  var T={countdown:'n-corner',location:'p-top',calendar:'p-oval v2',itinerary:'n-hero fx v3',lodging:'n-footer v4','kids-policy':'p-corner v3',
-         gifts:'p-footer fx v2',album:'n-oval',dresscode:'p-hero v4',family:'p-top fy v2',peliculas:'n-corner fx v4',rsvp:'n-oval v3',footer:'n-top fy v2'};
+  var T={countdown:'m3',location:'m1',calendar:'m2',itinerary:'m1',lodging:'m4','kids-policy':'m3',gifts:'m4',album:'m2',dresscode:'m2',family:'m4',peliculas:'m3',rsvp:'m4',footer:'m1'};
   var IV={location:'iv iv-t',calendar:'iv iv-b','kids-policy':'iv iv-t',gifts:'iv iv-b',dresscode:'iv iv-t',family:'iv iv-b'};
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
-    [].forEach.call(e.target.querySelectorAll(':scope>.ink-bg,:scope>.sil'),function(n){n.classList.toggle('on',e.isIntersecting)})})},{rootMargin:'120px'});
+    [].forEach.call(e.target.querySelectorAll(':scope>.mesh-bg,:scope>.sil'),function(n){n.classList.toggle('on',e.isIntersecting)})})},{rootMargin:'120px'});
   Object.keys(T).forEach(function(id){var s=$(id);if(!s)return;
     if(IV[id])IV[id].split(' ').forEach(function(c){s.classList.add(c)});
-    var p=T[id].split(' '),d=document.createElement('div');d.className='ink-bg '+p.slice(1).join(' ');d.setAttribute('aria-hidden','true');
-    var i=document.createElement('i');i.style.backgroundImage='url(img/ink/'+p[0]+'.webp)';d.appendChild(i);s.insertBefore(d,s.firstChild);io.observe(s)});
+    var d=document.createElement('div');d.className='mesh-bg '+T[id];d.setAttribute('aria-hidden','true');d.innerHTML='<i></i>';s.insertBefore(d,s.firstChild);io.observe(s)});
   /* ELYSIUM V8 · siluetas pop: [sección, nombre, estilo, restaurada]. Las de Gemini entran con _src/siluetas.py */
   var NUEVAS={anillo:1,castillo:1,delorean:1,mogwai:1,reloj:1,trex:1};
   [['countdown','delorean','bottom:10px;right:-30px;width:88%;opacity:.18',0],
@@ -2312,9 +2313,7 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
   var h=$('hero');if(h)io.observe(h);
   var t=document.querySelector('.tc');
   if(t){var x=new Image();x.alt='';x.className='tc-tex';x.onload=function(){t.classList.add('con-tex')};x.onerror=function(){x.remove()};x.src='img/tablero.webp';t.insertBefore(x,t.firstChild)}
-  var e=document.querySelector('.estela');
-  if(e)new IntersectionObserver(function(v){e.classList.toggle('go',v[0].isIntersecting)},{threshold:.6}).observe(e);
-})();
+  })();
 </script>
 <script>
 /* ELYSIUM V6: dos argollas enlazadas (oro y plata) con inscripción de luz inventada; canvas 2D */
@@ -2438,7 +2437,7 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
 /* ELYSIUM V9: [sección, imagen, caja, posición, opacidad, clara, conserva tinta] — alterna oscuro/marfil sin repetir película */
 (function(){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'80px'});
-  [['countdown','bttf-estelas','top:0;bottom:0','center bottom',.82,0,0],
+  [['countdown','estelas-base','top:0;bottom:0','53.5% 67.9%',.92,0,0],
    ['location','lotr-anillo','bottom:0;height:680px','center bottom',.95,1,0],
    ['itinerary','jurasico-puerta','bottom:0;height:700px','center bottom',.6,0,1],
    ['kids-policy','bttf-torre','top:46px;bottom:0','center top',.96,1,0],
@@ -2446,10 +2445,11 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
    ['family','jurasico-ambar','top:0;height:680px','center top',.96,1,0],
    ['rsvp','gremlins-luces','top:0;bottom:0','center bottom',.56,0,0]
   ].forEach(function(a){var s=document.getElementById(a[0]);if(!s)return;
-    var ink=s.querySelector(':scope>.ink-bg');
+    
     var d=document.createElement('div');d.className='foto-bg'+(a[5]?' clara':'');d.setAttribute('aria-hidden','true');d.style.cssText=a[2]+';opacity:'+a[4];
     var i=document.createElement('i');i.style.backgroundImage='url(img/fondos/'+a[1]+'.webp)';i.style.backgroundPosition=a[3];d.appendChild(i);
-    if(ink){s.insertBefore(d,ink.nextSibling);if(!a[6])ink.remove()}else s.insertBefore(d,s.firstChild);
+    if(a[0]==='countdown'){d.className+=' fiush';d.insertAdjacentHTML('beforeend','<u></u><b></b><b></b>')}
+    s.insertBefore(d,s.firstChild);
     io.observe(d)});
 })();
 </script>

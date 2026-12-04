@@ -821,6 +821,21 @@ html body #main-content section.iv .loc-card,html body #main-content section.iv 
 html body #main-content section.iv-t:not(#hero){padding-top:178px !important;background:linear-gradient(rgba(40,46,60,0) 0,rgba(40,46,60,.1) 22px,rgba(48,55,72,.34) 46px,rgba(82,91,110,.72) 74px,#B3BAC6 106px,#E9E4D6 140px,#F7F6F4 184px) !important}
 html body #main-content section.iv-b:not(#hero){padding-bottom:184px !important;background:linear-gradient(#F7F6F4 calc(100% - 184px),#E9E4D6 calc(100% - 140px),#B3BAC6 calc(100% - 106px),rgba(82,91,110,.72) calc(100% - 74px),rgba(48,55,72,.34) calc(100% - 46px),rgba(40,46,60,.1) calc(100% - 22px),rgba(40,46,60,0) 100%) !important}
 @media (prefers-reduced-motion:reduce){.sil{animation:none !important}}
+
+/* ══ ELYSIUM V9 · fondos ilustrados, difuminados arriba y abajo ══ */
+.foto-bg{position:absolute;left:0;right:0;z-index:-3;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.45) 60px,#000 170px,#000 calc(100% - 150px),rgba(0,0,0,.4) calc(100% - 56px),transparent);
+          mask-image:linear-gradient(transparent,rgba(0,0,0,.45) 60px,#000 170px,#000 calc(100% - 150px),rgba(0,0,0,.4) calc(100% - 56px),transparent)}
+.foto-bg i{position:absolute;inset:0;background-repeat:no-repeat;background-size:cover;background-position:center}
+.foto-bg.on i{animation:fotoVive 16s ease-in-out infinite alternate}
+@keyframes fotoVive{from{transform:scale(1)}to{transform:scale(1.055)}}
+.foto-bg.clara{mix-blend-mode:multiply}
+html body #main-content section#family:not(#hero){padding-top:244px !important}
+html body #main-content section#kids-policy:not(#hero){padding-top:286px !important}
+html body #main-content section#location:not(#hero){padding-bottom:286px !important}
+html body #main-content section#album:not(#hero){padding-bottom:252px !important}
+html body #main-content section#gifts:not(#hero){padding-top:128px !important}
+@media (prefers-reduced-motion:reduce){.foto-bg i{animation:none !important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&display=swap" rel="stylesheet">
 </head>
@@ -1120,7 +1135,6 @@ html body #main-content section.iv-b:not(#hero){padding-bottom:184px !important;
 
 <!-- ═══════════════ 11. FAMILIA ══════════════════════ -->
 <section id="family">
-  <canvas class="anillos an-fam" data-w="150" aria-hidden="true"></canvas>
   <span class="lbl">Con la bendición de Dios y de</span>
   <h2 class="ttl">Nuestros Padres</h2>
   <div class="gline"></div>
@@ -2278,14 +2292,14 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
     var i=document.createElement('i');i.style.backgroundImage='url(img/ink/'+p[0]+'.webp)';d.appendChild(i);s.insertBefore(d,s.firstChild);io.observe(s)});
   /* ELYSIUM V8 · siluetas pop: [sección, nombre, estilo, restaurada]. Las de Gemini entran con _src/siluetas.py */
   var NUEVAS={};
-  [['countdown','condensador','top:26px;right:-34px;width:46%;opacity:.3',0],
-   ['location','anillo','top:44px;left:-96px;width:58%;opacity:.7',1],
+  [['countdown','condensador','top:26px;right:-34px;width:46%;opacity:.26',0],
    ['calendar','delorean','bottom:104px;right:-12px;width:70%;opacity:.62',1],
-   ['itinerary','viajeros','bottom:26px;right:-26px;width:80%;opacity:.42',1],
-   ['kids-policy','mogwai','top:104px;left:-16px;width:34%;opacity:.46',1],
-   ['album','trex','top:22px;left:-70px;width:84%;opacity:.34',1],
-   ['family','arbol','top:176px;right:-108px;width:74%;opacity:.5',1],
-   ['rsvp','castillo','bottom:0;left:0;width:100%;opacity:.3',0]
+   ['lodging','castillo','bottom:0;left:0;width:100%;opacity:.3',0],
+   ['gifts','mogwai','top:22px;left:-14px;width:31%;opacity:.42',1],
+   ['dresscode','trex','bottom:2px;right:-70px;width:78%;opacity:.34',1],
+   ['peliculas','viajeros','bottom:4px;right:-18px;width:74%;opacity:.4',1],
+   ['rsvp','anillo','top:-62px;right:-128px;width:60%;opacity:.34',1],
+   ['footer','arbol','top:6px;left:13%;width:74%;opacity:.2',1]
   ].forEach(function(a,k){var s=$(a[0]);if(!s||!(a[3]||NUEVAS[a[1]]))return;var i=new Image();i.alt='';i.className='sil';i.decoding='async';
     i.style.cssText=a[2]+';animation-delay:'+(-k*1.6)+'s';i.src='img/sil/'+a[1]+(NUEVAS[a[1]]?'-g':'')+'.webp';i.onerror=function(){i.remove()};s.appendChild(i);io.observe(s)});
   var lg=$('lodging');
@@ -2413,6 +2427,25 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
   addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(upd)},{passive:true});
   addEventListener('resize',geo);
   if(window.ResizeObserver)new ResizeObserver(geo).observe(z);else setInterval(geo,1500);
+})();
+</script>
+<script>
+/* ELYSIUM V9: [sección, imagen, caja, posición, opacidad, clara, conserva tinta] — alterna oscuro/marfil sin repetir película */
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'80px'});
+  [['countdown','bttf-estelas','top:0;bottom:0','center bottom',.82,0,0],
+   ['location','lotr-anillo','bottom:0;height:680px','center bottom',.95,1,0],
+   ['itinerary','jurasico-puerta','bottom:0;height:700px','center bottom',.6,0,1],
+   ['kids-policy','bttf-torre','top:46px;bottom:0','center top',.96,1,0],
+   ['album','lotr-ciudadela','top:70px;bottom:-62px','center bottom',.8,0,0],
+   ['family','jurasico-ambar','top:0;height:680px','center top',.96,1,0],
+   ['rsvp','gremlins-luces','top:0;bottom:0','center bottom',.56,0,0]
+  ].forEach(function(a){var s=document.getElementById(a[0]);if(!s)return;
+    var ink=s.querySelector(':scope>.ink-bg');
+    var d=document.createElement('div');d.className='foto-bg'+(a[5]?' clara':'');d.setAttribute('aria-hidden','true');d.style.cssText=a[2]+';opacity:'+a[4];
+    var i=document.createElement('i');i.style.backgroundImage='url(img/fondos/'+a[1]+'.webp)';i.style.backgroundPosition=a[3];d.appendChild(i);
+    if(ink){s.insertBefore(d,ink.nextSibling);if(!a[6])ink.remove()}else s.insertBefore(d,s.firstChild);
+    io.observe(d)});
 })();
 </script>
 </body>

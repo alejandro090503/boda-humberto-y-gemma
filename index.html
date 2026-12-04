@@ -595,41 +595,13 @@ section{padding:64px 22px}
 .hgr-fb.err{color:#F0B4A8}
 .hgr-confetti{position:fixed;top:-14px;left:0;z-index:99999;width:9px;height:14px;border-radius:2px;pointer-events:none;will-change:transform,opacity}
 
-button#musicBtn.vinyl-btn{--vn:78px;position:fixed;bottom:max(18px,env(safe-area-inset-bottom));right:18px;top:auto;left:auto;z-index:999;width:var(--vn);height:var(--vn);min-width:44px;min-height:44px;
-  border-radius:50%;padding:0;border:none;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:0;cursor:pointer;overflow:visible;-webkit-tap-highlight-color:transparent;touch-action:manipulation;
-  box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 2px rgba(212,180,104,.6);animation:none;transition:none}
-button#musicBtn.vinyl-btn:active{transform:none}
-button#musicBtn.vinyl-btn.on{background:transparent;border:none;animation:none}
-button#musicBtn.vinyl-btn::before{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(212,180,104,.55);box-shadow:0 0 14px 2px rgba(212,180,104,.3);opacity:.55;pointer-events:none;animation:vnHalo 3.6s ease-in-out infinite}
-button#musicBtn.vinyl-btn::after{display:none}
-button#musicBtn.vinyl-btn.is-playing::before{animation-duration:2s}
-@keyframes vnHalo{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.1);opacity:.85}}
-.vn-disc-wrap{position:absolute;inset:0;border-radius:50%;display:block;overflow:hidden}
-.vn-spin{position:absolute;inset:0;display:block;border-radius:50%;will-change:transform}
-.vn-disc{position:absolute;inset:0;border-radius:50%;display:block;
-  background:
-    radial-gradient(circle,#0B0C0D 0 9%,transparent 9.5%),
-    repeating-radial-gradient(circle,transparent 0 3%,rgba(255,255,255,.07) 3.4%,transparent 3.9%,transparent 5.2%,rgba(255,255,255,.045) 5.6%,transparent 6.1%),
-    radial-gradient(circle,#1A1C1E 0%,#0F1011 70%,#000 100%);
-  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08),inset 0 0 10px rgba(0,0,0,.7)}
-/* centro liso con orificio */
-.vn-center{position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);border-radius:50%;display:block;
-  background:radial-gradient(circle at 50% 50%,#0B0C0D 0 12%,#0D3B2D 13%,#14493A 100%);box-shadow:0 0 0 1px rgba(212,180,104,.4)}
-/* reflejo de luz FIJO: no gira con el disco */
-.vn-glare{position:absolute;inset:0;border-radius:50%;display:block;pointer-events:none;
-  background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.22) 13%,transparent 20% 58%,rgba(255,255,255,.16) 63%,transparent 70% 100%)}
-.vn-needle{position:absolute;top:-12px;right:-20px;width:46px;height:auto;z-index:2;pointer-events:none;user-select:none;
-  transform-origin:84% 10%;transform:rotate(-30deg) translateY(-2px);transition:transform .7s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
-button#musicBtn.vinyl-btn.is-playing .vn-needle{transform:rotate(-12deg);animation:vnSway 3.2s ease-in-out .8s infinite alternate}
-@keyframes vnSway{from{transform:rotate(-12.6deg)}to{transform:rotate(-11.2deg)}}
-@keyframes vinylSpin{to{transform:rotate(360deg)}}
-/* respaldo sin JS: giro CSS (con JS, la inercia la maneja .vn-js) */
-button#musicBtn.vinyl-btn:not(.vn-js).is-playing .vn-spin{animation:vinylSpin 1.8s linear infinite}
-@media (max-width:480px){button#musicBtn.vinyl-btn{--vn:70px;right:14px}.vn-needle{width:42px;right:-18px}}
-@media (prefers-reduced-motion:reduce){
-  button#musicBtn.vinyl-btn::before,button#musicBtn.vinyl-btn.is-playing .vn-needle,button#musicBtn.vinyl-btn:not(.vn-js).is-playing .vn-spin{animation:none}
-  .vn-needle{transition:none}
-}
+/* ══ ELYSIUM V7 · botón de música: condensador de flujo ══ */
+button#musicBtn.flux-btn{position:fixed;right:12px;left:auto;top:auto;bottom:max(16px,env(safe-area-inset-bottom));z-index:999;width:68px;height:79px;padding:0;border:0;border-radius:15px;
+  background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;animation:none;overflow:visible;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .2s}
+button#musicBtn.flux-btn.on{background:transparent;border:0;animation:none}
+button#musicBtn.flux-btn:active{transform:scale(.92)}
+button#musicBtn.flux-btn:focus-visible{outline:2px solid #F4DC9C;outline-offset:3px}
+.flux-btn canvas{position:absolute;left:-9.5px;top:-9.5px;width:87px;height:98px;pointer-events:none}
 
 :root{--foil:linear-gradient(100deg,#8E7A48 0%,#D4B468 28%,#F1E4BC 50%,#D4B468 72%,#8E7A48 100%);--gold-deep:#D4B468}
 .foil-text,#location .ttl,#itinerary .ttl,#rsvp .ttl{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;
@@ -847,6 +819,7 @@ html body .gf-nt,html body .kp-note{color:#F4DC9C !important}
 <audio id="bgMusic" loop preload="none">
   <source src="cancion.mp3" type="audio/mpeg">
 </audio>
+<button class="music-btn flux-btn" id="musicBtn" type="button" onclick="toggleMusic()" aria-label="Reproducir música"><canvas id="fluxCv" aria-hidden="true"></canvas></button>
 
 <!-- MUSIC BTN -->
 
@@ -1680,13 +1653,6 @@ function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg
   });
 })();
 </script>
-<button class="music-btn vinyl-btn" id="musicBtn" type="button" onclick="toggleMusic()" aria-label="Reproducir música">
-  <span class="vn-disc-wrap">
-    <span class="vn-spin"><span class="vn-disc"><span class="vn-center"></span></span></span>
-    <span class="vn-glare" aria-hidden="true"></span>
-  </span>
-  <img class="vn-needle" src="img/aguja.webp" alt="" width="60" height="90" decoding="async" draggable="false">
-</button>
 
 <script>
 window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:'#07271E'};
@@ -2202,37 +2168,77 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
 
 </script>
 <script>
+/* ELYSIUM V7: condensador de flujo como botón de música. No toca el audio: solo escucha play/pause. */
 (function(){
-  var btn=document.getElementById('musicBtn'),spin=btn&&btn.querySelector('.vn-spin'),au=document.getElementById('bgMusic')||document.querySelector('audio');
-  if(!btn||!spin)return;
-  /* toggleMusic() de la plantilla reescribe btn.innerHTML (♪/♬): se ignora para no borrar el disco */
-  try{Object.defineProperty(btn,'innerHTML',{configurable:true,get:function(){return '';},set:function(){}});}catch(e){}
-  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function playing(){return au?!au.paused:btn.classList.contains('on');}
-  function label(){btn.setAttribute('aria-label',playing()?'Pausar música':'Reproducir música');}
-  var anim=null,rate=0,target=0,raf=0;
-  if(spin.animate&&!RM){
-    anim=spin.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:1800,iterations:Infinity,easing:'linear'});
-    anim.pause();btn.classList.add('vn-js');
+  var btn=document.getElementById('musicBtn'),cv=document.getElementById('fluxCv'),au=document.getElementById('bgMusic');
+  if(!btn||!cv)return;
+  /* toggleMusic() de la plantilla reescribe btn.innerHTML (♪/♬): se ignora para no borrar el canvas */
+  try{Object.defineProperty(btn,'innerHTML',{configurable:true,get:function(){return ''},set:function(){}})}catch(e){}
+  var quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,U=.68,PAD=14,dpr=Math.min(3,devicePixelRatio||1),K=U*dpr;
+  var W=Math.round(128*K),H=Math.round(144*K);cv.width=W;cv.height=H;
+  var c=cv.getContext('2d'),base=document.createElement('canvas');base.width=W;base.height=H;
+  var E=[[28,34],[72,34],[50,89]],HB=[50,59],TAU=Math.PI*2;
+  function mundo(x){x.setTransform(K,0,0,K,PAD*K,PAD*K)}
+  function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+  function lin(x,a,b,d,e,st){var g=x.createLinearGradient(a,b,d,e);st.forEach(function(s,i){g.addColorStop(s[0],s[1])});return g}
+  function disco(x,px,py,r,fill){x.beginPath();x.arc(px,py,r,0,TAU);x.fillStyle=fill;x.fill()}
+  function raya(x,a,b,w,col){x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.lineWidth=w;x.strokeStyle=col;x.lineCap='round';x.stroke()}
+  function oro(x,a,b,d,e){return lin(x,a,b,d,e,[[0,'#7A5A17'],[.25,'#E6C873'],[.42,'#FFF6D2'],[.6,'#C19A45'],[.82,'#F3DC96'],[1,'#80601C']])}
+  function pinta(){
+    var x=base.getContext('2d');mundo(x);
+    x.save();x.shadowColor='rgba(0,0,0,.65)';x.shadowBlur=9*K;x.shadowOffsetY=4*K;rr(x,0,0,100,116,19);x.fillStyle='#8C9597';x.fill();x.restore();
+    rr(x,0,0,100,116,19);x.fillStyle=lin(x,0,0,100,116,[[0,'#F7F9F9'],[.2,'#AEB8BA'],[.38,'#E9EEEE'],[.58,'#7D888A'],[.78,'#D3DADB'],[1,'#667173']]);x.fill();
+    x.save();x.clip();for(var y=0;y<116;y+=1.3){raya(x,[0,y],[100,y],.35,y%2.6<1.3?'rgba(255,255,255,.2)':'rgba(0,0,0,.09)')}x.restore();
+    rr(x,1.3,1.3,97.4,113.4,18);x.lineWidth=2.6;x.strokeStyle=oro(x,0,0,100,116);x.stroke();
+    rr(x,8.5,9.5,83,97,15);x.fillStyle=oro(x,100,0,0,116);x.fill();
+    rr(x,11,12,78,92,13);var g=x.createRadialGradient(50,58,4,50,58,62);g.addColorStop(0,'#1A604A');g.addColorStop(.55,'#0A3427');g.addColorStop(1,'#02110C');x.fillStyle=g;x.fill();
+    x.save();x.clip();x.shadowColor='rgba(0,0,0,.9)';x.shadowBlur=7*K;rr(x,8,9,84,98,15);x.lineWidth=5;x.strokeStyle='#000';x.stroke();x.restore();
+    /* cables de oro hacia el marco */
+    [[E[0],[13,19],[13,49]],[E[1],[87,19],[87,49]],[E[2],[74,101],[85,80]]].forEach(function(w){x.beginPath();x.moveTo(w[0][0],w[0][1]);x.quadraticCurveTo(w[1][0],w[1][1],w[2][0],w[2][1]);x.lineWidth=1;x.strokeStyle='rgba(222,190,108,.8)';x.stroke()});
+    E.forEach(function(e){
+      var dx=HB[0]-e[0],dy=HB[1]-e[1],m=Math.hypot(dx,dy),nx=-dy/m,ny=dx/m;
+      raya(x,e,HB,13,'rgba(0,0,0,.5)');raya(x,e,HB,10.4,'rgba(188,232,218,.2)');raya(x,e,HB,6,'rgba(2,18,13,.55)');
+      raya(x,[e[0]+nx*3.5,e[1]+ny*3.5],[HB[0]+nx*3.5,HB[1]+ny*3.5],1,'rgba(255,255,255,.5)');
+      [.36,.72].forEach(function(f){var px=e[0]+dx*f,py=e[1]+dy*f;raya(x,[px+nx*6,py+ny*6],[px-nx*6,py-ny*6],2.6,oro(x,px+nx*6,py+ny*6,px-nx*6,py-ny*6))});
+      disco(x,e[0],e[1],8.4,oro(x,e[0]-8,e[1]-8,e[0]+8,e[1]+8));disco(x,e[0],e[1],5.7,lin(x,e[0]-5,e[1]-5,e[0]+5,e[1]+5,[[0,'#FBFDFD'],[1,'#6B7779']]));disco(x,e[0],e[1],3.1,'#06140F')});
+    disco(x,HB[0],HB[1],8,lin(x,43,51,57,67,[[0,'#FFFFFF'],[.5,'#9AA6A8'],[1,'#E4EAEA']]));disco(x,HB[0],HB[1],4.8,'#0A1F17');
+    [[10,9],[90,9],[90,107]].forEach(function(p){disco(x,p[0],p[1],3,oro(x,p[0]-3,p[1]-3,p[0]+3,p[1]+3));raya(x,[p[0]-1.7,p[1]+1],[p[0]+1.7,p[1]-1],.8,'rgba(50,36,8,.85)')});
   }
-  function step(){
-    rate+=(target-rate)*(target?0.12:0.035);
-    if(Math.abs(target-rate)<0.01){rate=target;if(!rate)anim.pause();raf=0;return;}
-    anim.playbackRate=rate;raf=requestAnimationFrame(step);
+  function luz(px,py,r,rgb,a){if(a<=0)return;var g=c.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(255,255,255,'+Math.min(1,a)+')');g.addColorStop(.28,'rgba('+rgb+','+Math.min(1,a*.8)+')');g.addColorStop(1,'rgba('+rgb+',0)');disco(c,px,py,r,g)}
+  function rayo(a,b,al){var p=[a],n=6;for(var i=1;i<n;i++){var f=i/n;p.push([a[0]+(b[0]-a[0])*f+(Math.random()-.5)*11,a[1]+(b[1]-a[1])*f+(Math.random()-.5)*11])}p.push(b);
+    [[4.2,'rgba(90,190,255,'+al*.32+')'],[1.1,'rgba(225,246,255,'+al+')']].forEach(function(k){c.beginPath();p.forEach(function(q,i){c[i?'lineTo':'moveTo'](q[0],q[1])});c.lineWidth=k[0];c.strokeStyle=k[1];c.stroke()})}
+  var nivel=0,estallido=0,antes=false,prev=0;
+  function suena(){return au?!au.paused:btn.classList.contains('on')}
+  function frame(ms){
+    var t=ms/1000,dt=Math.min(.1,Math.max(0,t-prev));prev=t;
+    var on=suena();if(on&&!antes)estallido=1;antes=on;
+    nivel+=((on?1:0)-nivel)*(quieto?1:Math.min(1,dt*5));estallido=quieto?0:Math.max(0,estallido-dt*1.15);
+    var respiro=.5+.5*Math.sin(t*2.2),f=(t*1.4)%1,golpe=Math.pow(1-(f*3)%1,3);
+    c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);mundo(c);
+    var h=c.createRadialGradient(50,58,40,50,58,72);h.addColorStop(0,'rgba(255,208,110,'+(.16+nivel*(.34+.2*golpe))+')');h.addColorStop(1,'rgba(255,208,110,0)');disco(c,50,58,72,h);
+    c.setTransform(1,0,0,1,0,0);c.drawImage(base,0,0);mundo(c);
+    c.save();rr(c,11,12,78,92,13);c.clip();c.globalCompositeOperation='lighter';c.lineCap='round';
+    E.forEach(function(e){
+      raya(c,e,HB,3.4,'rgba(255,190,92,'+(.16+.1*respiro+nivel*.03)+')');raya(c,e,HB,1,'rgba(255,240,205,'+(.3+nivel*.08)+')');
+      for(var k=0;k<3;k++){var p=(f+k/3)%1;luz(e[0]+(HB[0]-e[0])*p,e[1]+(HB[1]-e[1])*p,4.6+2*p,'255,186,76',nivel*(.5+.45*p))}
+      luz(e[0],e[1],5,'255,205,110',.22+.1*respiro+nivel*.3*golpe)});
+    luz(HB[0],HB[1],9.5+nivel*6.5*golpe,'255,200,100',.34+.14*respiro+nivel*(.1+.4*golpe));
+    if(nivel>.5&&!quieto){var q=t%3.4;if(q<.22){var i=Math.floor(t/3.4)%3;rayo(E[i],HB,.85);rayo(E[i],E[(i+1)%3],.55)}}
+    if(estallido>0){luz(50,58,56,'130,205,255',estallido*.75);E.forEach(function(e,i){rayo(e,E[(i+1)%3],estallido);rayo(e,HB,estallido)})}
+    c.globalCompositeOperation='source-over';
+    c.fillStyle=lin(c,11,12,62,80,[[0,'rgba(255,255,255,.2)'],[.45,'rgba(255,255,255,.05)'],[.46,'rgba(255,255,255,0)'],[1,'rgba(255,255,255,0)']]);c.fillRect(11,12,78,92);
+    var s=(t%4.6)/1.1;if(s<1){var sx=-30+s*150;c.fillStyle=lin(c,sx,12,sx+24,28,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,248,220,.3)'],[1,'rgba(255,255,255,0)']]);c.fillRect(11,12,78,92)}
+    c.restore();
+    /* insignia reproducir / pausa */
+    disco(c,13,104,12.4,'rgba(2,14,10,.55)');disco(c,13,103,11.4,oro(c,2,92,24,114));disco(c,13,103,8.9,'#07271E');c.fillStyle='#FFF0C4';
+    if(on){c.fillRect(9.4,98.8,2.7,8.4);c.fillRect(13.9,98.8,2.7,8.4)}else{c.beginPath();c.moveTo(10.2,98.2);c.lineTo(18,103);c.lineTo(10.2,107.8);c.closePath();c.fill()}
   }
-  function sync(){
-    var p=playing();
-    btn.classList.toggle('is-playing',p);
-    label();
-    if(!anim)return;
-    target=p?1:0;
-    if(p&&anim.playState!=='running'){anim.playbackRate=Math.max(rate,.05);anim.play();}
-    if(!raf)raf=requestAnimationFrame(step);
-  }
-  if(au){['play','playing','pause','ended'].forEach(function(e){au.addEventListener(e,sync);});}
-  sync();
+  var raf=0,ult=0;
+  function tick(ms){raf=requestAnimationFrame(tick);if(ms-ult<33&&estallido<=0)return;ult=ms;frame(ms)}
+  function sync(){var p=suena();btn.classList.toggle('is-playing',p);btn.setAttribute('aria-label',p?'Pausar música':'Reproducir música');if(quieto)frame(performance.now())}
+  if(au)['play','playing','pause','ended'].forEach(function(e){au.addEventListener(e,sync)});
+  pinta();frame(performance.now());sync();if(!quieto)raf=requestAnimationFrame(tick);
 })();
-
 </script>
 <script>
 /* ELYSIUM V6: tintas estilo Lekshmy, ramas, tablero y estela */
@@ -2250,7 +2256,8 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
   /* [sección, archivo, clases, estilo] */
   [['hero','pampa-oro','o-tr','top:-18px;right:-40px;width:64%;opacity:.95'],
    ['hero','rosa-oro-bl','o-bl','bottom:18px;left:-22px;width:46%;opacity:.8'],
-   ['location','pampa-esm','o-tl fx','top:78px;left:-52px;width:50%;opacity:.62'],
+   ['location','orilla-der','o-tr','top:96px;right:-24px;width:27%;opacity:.9'],
+   ['location','orilla-izq','o-tl','top:176px;left:-26px;width:27%;opacity:.84'],
    ['itinerary','pampa-oro','o-tr','top:30%;right:-84px;width:54%;opacity:.28'],
    ['gifts','rosa-esm-bl','o-bl','bottom:92px;left:-26px;width:44%;opacity:.7'],
    ['dresscode','rosa-esm-tr','o-tr','top:88px;right:-26px;width:42%;opacity:.7'],

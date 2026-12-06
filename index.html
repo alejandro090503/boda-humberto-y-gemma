@@ -835,7 +835,6 @@ html body #main-content section.iv-b:not(#hero){padding-bottom:184px !important;
 @keyframes fotoVive{from{transform:scale(1)}to{transform:scale(1.055)}}
 .foto-bg.clara{mix-blend-mode:multiply}
 html body #main-content section#family:not(#hero){padding-top:244px !important}
-html body #main-content section#kids-policy:not(#hero){padding-top:286px !important}
 html body #main-content section#location:not(#hero){padding-bottom:286px !important}
 html body #main-content section#album:not(#hero){padding-bottom:252px !important}
 /* ELYSIUM V10: aire para las siluetas, fuera del texto */
@@ -864,6 +863,17 @@ html body #hero #hLine{margin-top:min(12px,1.4svh) !important}
 html body #hero .h-date-wrap{margin-top:min(12px,1.5svh)}
 html body #hero .h-date{font-size:12px;letter-spacing:5px}
 @media (prefers-reduced-motion:reduce){html body #hero .h-bg img{animation:none !important}}
+/* ══ ELYSIUM V13 · correcciones de la planner ══ */
+.f-gb{--tinte:radial-gradient(70% 45% at 50% 90%,rgba(120,230,150,.5),transparent 72%),radial-gradient(80% 55% at 50% 0,rgba(210,50,50,.4),transparent 72%)}
+html body #main-content section.iv-tb:not(#hero){padding-top:286px !important;padding-bottom:184px !important;background:linear-gradient(rgba(40,46,60,0) 0,rgba(40,46,60,.1) 22px,rgba(48,55,72,.34) 46px,rgba(82,91,110,.72) 74px,#B3BAC6 106px,#E9E4D6 140px,#F7F6F4 184px,#F7F6F4 calc(100% - 184px),#E9E4D6 calc(100% - 140px),#B3BAC6 calc(100% - 106px),rgba(82,91,110,.72) calc(100% - 74px),rgba(48,55,72,.34) calc(100% - 46px),rgba(40,46,60,.1) calc(100% - 22px),rgba(40,46,60,0) 100%) !important}
+section.iv-tb::after{content:'';position:absolute;left:0;right:0;height:170px;top:-8px;z-index:-1;pointer-events:none;background:radial-gradient(58% 46% at 50% 50%,rgba(255,224,146,.62),rgba(255,224,146,.2) 55%,transparent 100%)}
+.hgd-couple{max-width:330px;margin:0 auto 30px}
+.hgd-pareja{display:block;width:min(300px,76vw);height:auto;margin:0 auto;filter:drop-shadow(0 10px 14px rgba(20,24,34,.2))}
+.hgd-caps{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px;text-align:center}
+.hgd-caps .hgd-role{margin:10px 0 2px}
+.hgh-nota{font-family:var(--hg-sans);font-weight:400;font-size:14px;line-height:1.55;color:var(--hg-silver);margin:-4px 0 18px}
+.hgh-nota:empty{display:none}
+.hgh-nota a{color:var(--hg-gold);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&display=swap" rel="stylesheet">
 </head>
@@ -979,8 +989,8 @@ html body #hero .h-date{font-size:12px;letter-spacing:5px}
 </figure>
 
   <div class="loc-card">
-    <p class="loc-type">✦  Ceremonia Civil y Recepción</p>
-    <h3 class="loc-name">Dorados Conventions<br>&amp; Resort</h3>
+    <p class="loc-type">✦ Ceremonia civil y recepción</p>
+    <h3 class="loc-name">Jardín Casarett</h3>
     <div class="loc-time">1:00 <em>PM</em></div>
     <p class="loc-addr">Carretera Cocoyoc Km 2.5, Centro<br>Oaxtepec · Morelos</p>
     <a href="https://maps.app.goo.gl/YqHHgC2bDQ2omEAG6" target="_blank" rel="noopener" class="btn">
@@ -996,7 +1006,7 @@ html body #hero .h-date{font-size:12px;letter-spacing:5px}
   <h2 class="ttl" style="font-size:26px">Guarda la Fecha</h2>
   <div class="gline"></div>
   <p class="cal-sub">Agrega nuestra boda a tu calendario<br>para no perderte ni un momento.</p>
-  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+de+Humberto+%26+Gemma&amp;dates=20270123T190000Z/20270124T043000Z&amp;details=Ceremonia+civil+y+recepci%C3%B3n+-+Dorados+Conventions+%26+Resort&amp;location=Dorados+Conventions+%26+Resort,+Oaxtepec,+Morelos"
+  <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Boda+de+Humberto+%26+Gemma&amp;dates=20270123T190000Z/20270124T043000Z&amp;details=Ceremonia+civil+y+recepci%C3%B3n+-+Jard%C3%ADn+Casarett&amp;location=Jard%C3%ADn+Casarett,+Oaxtepec,+Morelos"
      target="_blank" rel="noopener" id="calBtn" class="btn btn-gold" style="max-width:310px;margin:0 auto;display:flex">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
     Agregar a Google Calendar
@@ -1010,17 +1020,17 @@ html body #hero .h-date{font-size:12px;letter-spacing:5px}
   <div class="gline"></div>
   <div class="s-iti" id="sIti">
       <svg class="s-iti-svg" aria-hidden="true"><polyline class="k-track"/><polyline class="k-glow" pathLength="1"/><polyline class="k-line" pathLength="1"/></svg>
-      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">1:00</span><span class="s-iti-m">a 1:30</span><span class="s-iti-e">aforo de invitados</span></div><i class="s-iti-dot"></i></div>
-      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">1:30</span><span class="s-iti-m">a 2:00</span><span class="s-iti-e">ceremonia Civil</span></div><i class="s-iti-dot"></i></div>
-      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">2:00</span><span class="s-iti-m">a 2:30</span><span class="s-iti-e">cóctel de bienvenida</span></div><i class="s-iti-dot"></i></div>
-      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">2:30</span><span class="s-iti-m">a 3:00</span><span class="s-iti-e">asignación y entrada de novios</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">1:00</span><span class="s-iti-m">a 1:30</span><span class="s-iti-e">Aforo de invitados</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">1:30</span><span class="s-iti-m">a 2:00</span><span class="s-iti-e">Ceremonia civil</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">2:00</span><span class="s-iti-m">a 2:30</span><span class="s-iti-e">Cóctel de bienvenida</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">2:30</span><span class="s-iti-m">a 3:00</span><span class="s-iti-e">Asignación y entrada de novios</span></div><i class="s-iti-dot"></i></div>
       <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">3:00</span><span class="s-iti-m">a 4:00</span><span class="s-iti-e">Comida</span></div><i class="s-iti-dot"></i></div>
-      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">4:00</span><span class="s-iti-m">a 4:30</span><span class="s-iti-e">Protocolo: brindis,  partida simbólica de pastel, baile de novios, baile con papas, se abre pista de baile.</span></div><i class="s-iti-dot"></i></div>
-      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">4:30</span><span class="s-iti-m">a 8:00</span><span class="s-iti-e">fiesta ameniza dj</span></div><i class="s-iti-dot"></i></div>
-      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">8:00</span><span class="s-iti-m">a 8:30</span><span class="s-iti-e">dinámicas de boda (víboras, ramo y liga)</span></div><i class="s-iti-dot"></i></div>
-      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">8:30</span><span class="s-iti-m">a 9:00</span><span class="s-iti-e">fiesta ameniza dj</span></div><i class="s-iti-dot"></i></div>
-      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">9:00</span><span class="s-iti-m">a 10:00</span><span class="s-iti-e">tornaboda (ameniza mariachi)</span></div><i class="s-iti-dot"></i></div>
-      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">10:00</span><span class="s-iti-m">a 10:30</span><span class="s-iti-e">desaforo</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">4:00</span><span class="s-iti-m">a 4:30</span><span class="s-iti-e">Protocolo: brindis, partida simbólica de pastel, baile de novios y apertura de la pista de baile.</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">4:30</span><span class="s-iti-m">a 8:00</span><span class="s-iti-e">Fiesta (ameniza DJ)</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">8:00</span><span class="s-iti-m">a 8:30</span><span class="s-iti-e">Dinámicas de boda (ramo y liga)</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">8:30</span><span class="s-iti-m">a 9:00</span><span class="s-iti-e">Fiesta (ameniza DJ)</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row s-r"><div class="s-iti-c"><span class="s-iti-h">9:00</span><span class="s-iti-m">a 10:00</span><span class="s-iti-e">Tornaboda (ameniza mariachi)</span></div><i class="s-iti-dot"></i></div>
+      <div class="s-iti-row"><div class="s-iti-c"><span class="s-iti-h">10:00</span><span class="s-iti-m">a 10:30</span><span class="s-iti-e">Último brindis</span></div><i class="s-iti-dot"></i></div>
       <i class="k-head" aria-hidden="true"></i>
     </div>
 </section>
@@ -1030,7 +1040,7 @@ html body #hero .h-date{font-size:12px;letter-spacing:5px}
   <span class="lbl">Para quedarte</span>
   <h2 class="ttl">Hospedaje Sugerido</h2>
   <div class="gline"></div>
-  <p class="hgh-intro">Si vienes de fuera, estas opciones están cerca de la recepción.</p>
+  <p class="hgh-intro">Si vienes de fuera, estas son nuestras opciones de hospedaje.</p>
 
   <div class="hgh-seg" id="hghSeg" role="tablist">
     <span class="hgh-seg-pill" id="hghPill"></span>
@@ -1055,33 +1065,18 @@ html body #hero .h-date{font-size:12px;letter-spacing:5px}
         <button type="button" id="hghZout" aria-label="Alejar">&minus;</button>
         <button type="button" id="hghZall" aria-label="Ver todo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       </div>
-      <span class="hgh-hint" id="hghHint">Toca un hotel para ver sus datos</span>
+      <span class="hgh-hint" id="hghHint">Toca una opción para ver sus datos</span>
       <div class="hgh-sheet" id="hghSheet" aria-live="polite">
         <div class="hgh-sheet-top"><div><div class="hgh-s-type" id="hsType"></div><div class="hgh-s-name" id="hsName"></div></div><button class="hgh-s-x" id="hsX" type="button" aria-label="Cerrar ficha">&times;</button></div>
         <p class="hgh-s-addr" id="hsAddr"></p>
         <p class="hgh-s-dist" id="hsDist"></p>
+        <p class="hgh-nota" id="hsNota"></p>
         <div class="hgh-btns" id="hsBtns"></div>
       </div>
     </div>
   </div>
 </section>
 
-
-<!-- ═══════════════ 7. KIDS POLICY ═══════════════════ -->
-<section id="kids-policy">
-  <span class="lbl">Con todo nuestro cariño</span>
-  <h2 class="ttl">Solo Adultos</h2>
-  <div class="gline"></div>
-  <div class="kp-card">
-    <div class="kp-icons">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7M8 12V8a4 4 0 018 0v4"/><line x1="4" y1="4" x2="20" y2="20"/></svg>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l-1 9a4 4 0 01-6 0L8 2zM12 11v9M8 22h8"/></svg>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
-    </div>
-    <p class="kp-msg">Queremos que vivas esta noche<br>sin preocupaciones. Con mucho cariño,<br>te pedimos dejar a los pequeños en casa.</p>
-    <p class="kp-note">Una velada de adultos · Gracias por comprender</p>
-  </div>
-</section>
 
 <!-- ═══════════════ 8. MESA DE REGALOS ═══════════════ -->
 <section id="gifts">
@@ -1095,7 +1090,7 @@ html body #hero .h-date{font-size:12px;letter-spacing:5px}
       <div class="gf-logo"><span>L</span></div>
       <p class="gf-ttl">Liverpool</p>
     </div>
-    <p class="gf-nt">Mesa de regalos · Evento 60089083 →</p>
+    <p class="gf-nt">Mesa de Regalos · Evento 60089083 →</p>
   </a>
 
 </section>
@@ -1103,7 +1098,7 @@ html body #hero .h-date{font-size:12px;letter-spacing:5px}
 <!-- ═══════════════ 9. ÁLBUM COMPARTIDO ══════════════ -->
 <section id="album">
   <span class="lbl">Captura cada momento</span>
-  <h2 class="ttl">Álbum de fotos</h2>
+  <h2 class="ttl">Álbum de Fotos</h2>
   <div class="gline"></div>
   <p class="alb-sub">Ayúdanos a guardar cada momento: sube aquí las fotos que tomes durante el evento.</p>
 
@@ -1138,25 +1133,17 @@ html body #hero .h-date{font-size:12px;letter-spacing:5px}
   <div class="gline"></div>
   <p class="hgd-formal">Formal</p>
 
-  <div class="hgd-figs">
-    <div class="hgd-fig">
-      <img class="hgd-img hgd-sway" src="img/caballero.png" alt="Ilustración de caballero con traje formal" width="300" height="610" decoding="async">
-      <h3 class="hgd-role">Caballeros</h3>
-      <p class="hgd-desc">Traje formal</p>
-    </div>
-    <div class="hgd-fig">
-      <img class="hgd-img hgd-sway hgd-sway-b" src="img/dama.png" alt="Ilustración de dama con vestido formal" width="248" height="604" decoding="async">
-      <h3 class="hgd-role">Damas</h3>
-      <p class="hgd-desc">Vestido formal</p>
+  <div class="hgd-couple">
+    <img class="hgd-pareja" src="img/vestimenta.webp" alt="Ilustración de un caballero con traje azul marino y una dama con vestido azul" width="540" height="900" decoding="async">
+    <div class="hgd-caps">
+      <div><h3 class="hgd-role">Caballeros</h3><p class="hgd-desc">Traje formal</p></div>
+      <div><h3 class="hgd-role">Damas</h3><p class="hgd-desc">Vestido formal</p></div>
     </div>
   </div>
 
-  <h3 class="hgd-sub">Colores sugeridos</h3>
-  <!-- Sin colores pedidos: no hay bolitas. Si el cliente los manda, añadir dentro de .hgd-orbs:
-       <li class="hgd-orb"><i style="--c:#HEX"></i><span>Nombre</span></li>
-       y para claros/blancos agregar la clase hgd-light a <li>. Para "evitar": otro bloque .hgd-sub + .hgd-orbs. -->
-  <ul class="hgd-orbs" aria-label="Colores sugeridos"></ul>
-  <p class="hgd-note">A tu elección</p>
+  <h3 class="hgd-sub">Importante</h3>
+  <ul class="hgd-orbs" aria-label="Color a evitar"><li class="hgd-orb hgd-light"><i style="--c:#FFFFFF"></i><span>Blanco</span></li></ul>
+  <p class="hgd-note">Les pedimos únicamente a las mujeres evitar asistir vestidas de blanco.</p>
 </section>
 
 
@@ -1182,28 +1169,28 @@ html body #hero .h-date{font-size:12px;letter-spacing:5px}
     <div class="gline"></div>
   </div>
   <div class="film-rail" id="filmRail">
-      <article class="film f-vaf">
-        <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/poster-volver-al-futuro.jpg" alt="Póster de Volver al futuro reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Volver al futuro</span></div>
-        <p class="film-yr">1985</p><h3 class="film-t">Volver al futuro</h3><p class="film-q">Hay fechas que valen un viaje en el tiempo.</p>
+      <article class="film f-jp">
+        <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/poster-jurassic-park.jpg" alt="Póster de Jurassic Park reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Jurassic Park</span></div>
+        <p class="film-yr">1993</p><h3 class="film-t">Jurassic Park</h3><p class="film-q">El amor, como la vida, siempre se abre camino.</p>
       </article>
       <article class="film f-gre">
         <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/poster-gremlins.jpg" alt="Póster de Gremlins reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Gremlins</span></div>
         <p class="film-yr">1984</p><h3 class="film-t">Gremlins</h3><p class="film-q">Tres reglas y un cuidado infinito: así se quiere bien.</p>
       </article>
-      <article class="film f-sda">
-        <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/poster-senor-de-los-anillos.jpg" alt="Póster de El Señor de los Anillos reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">El Señor de los Anillos</span></div>
-        <p class="film-yr">2001</p><h3 class="film-t">El Señor de los Anillos</h3><p class="film-q">Un anillo para unirnos a los dos.</p>
+      <article class="film f-gb">
+        <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/poster-cazafantasmas.jpg" alt="Póster de Cazafantasmas reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Cazafantasmas</span></div>
+        <p class="film-yr">1984</p><h3 class="film-t">Cazafantasmas</h3><p class="film-q">Contigo, ningún fantasma da miedo.</p>
       </article>
-      <article class="film f-jp">
-        <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/poster-jurassic-park.jpg" alt="Póster de Jurassic Park reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Jurassic Park</span></div>
-        <p class="film-yr">1993</p><h3 class="film-t">Jurassic Park</h3><p class="film-q">El amor, como la vida, siempre se abre camino.</p>
+      <article class="film f-vaf">
+        <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/poster-volver-al-futuro.jpg" alt="Póster de Volver al futuro reinterpretado" loading="eager" onerror="this.remove()"><span class="film-ph">Volver al futuro</span></div>
+        <p class="film-yr">1985</p><h3 class="film-t">Volver al futuro</h3><p class="film-q">Hay fechas que valen un viaje en el tiempo.</p>
       </article>
       <article class="film film-own">
         <div class="film-poster"><img class="film-marco" src="img/marco.webp" alt="" onerror="this.remove()"><img src="img/nosotros.jpg" alt="Humberto y Gemma" loading="eager"><span class="film-badge">Estreno</span></div>
         <p class="film-yr">2027</p><h3 class="film-t">Humberto &amp; Gemma</h3><p class="film-q">Nuestra propia historia. Función única: 23 · 01 · 2027.</p>
       </article>
   </div>
-  <p class="gal-hint">desliza · próximos estrenos</p>
+  <p class="gal-hint">Desliza · próximos estrenos</p>
 </section>
 
 <!-- ═══════════════ 13. RSVP ═════════════════════════ -->
@@ -1395,7 +1382,6 @@ function scrollAnims() {
 
   gsap.from('.hotel-card', { opacity:0, y:30, duration:.7, stagger:.14, ease, immediateRender:false, scrollTrigger:{ trigger:'#lodging', start:'top 80%', once:true } });
   gsap.from('.hotels-note', { opacity:0, y:14, duration:.6, ease, immediateRender:false, scrollTrigger:{ trigger:'.hotels-note', start:'top 92%', once:true } });
-  gsap.from('.kp-card', { opacity:0, y:24, duration:.7, ease, immediateRender:false, scrollTrigger:{ trigger:'#kids-policy', start:'top 82%', once:true } });
   gsap.from('.gf-card', { opacity:0, y:22, duration:.6, stagger:.11, ease, immediateRender:false, scrollTrigger:{ trigger:'#gifts', start:'top 80%', once:true } });
   gsap.from('.alb-qr-frame', { opacity:0, scale:.86, duration:.75, ease:'back.out(1.4)', immediateRender:false, scrollTrigger:{ trigger:'#album', start:'top 80%', once:true } });
   gsap.from(['.alb-sub','.alb-scan','.alb-btn','.alb-hint'], { opacity:0, y:18, duration:.6, stagger:.1, ease, immediateRender:false, scrollTrigger:{ trigger:'#album', start:'top 80%', once:true } });
@@ -1925,17 +1911,17 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
   if(!document.getElementById('hghTrack'))return;
   if(!document.getElementById('hg-jost')){var jl=document.createElement('link');jl.id='hg-jost';jl.rel='stylesheet';jl.href='https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap';document.head.appendChild(jl);}
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var RECEPCION={lat:18.9020866,lng:-98.9812184,nombre:'Dorados Conventions & Resort',etiqueta:'Recepción'};
+  var RECEPCION={lat:18.9020866,lng:-98.9812184,nombre:'Jardín Casarett',etiqueta:'Recepción'};
   var CEREMONIA=null; /* si hay ceremonia en otro punto: {lat,lng,nombre,etiqueta:'Ceremonia'} */
   var HOTELES=[
-    {nombre:'Dorados Conventions & Resort',tipo:'Resort de convenciones',direccion:'Carretera Cocoyoc Km 2.5, 62738 Oaxtepec, Morelos, México',lat:18.9020866,lng:-98.9812184,fotos:['img/hotel-dorados.jpg'],reservar:'https://www.booking.com/hotel/mx/conjunto-suites-cedros-by-club-dorados.es-mx.html',ubicacion:'https://maps.google.com/maps?q=Dorados+Conventions+%26+Resort,+Carretera,+Cocoyoc+-+Oaxtepec+Km+2.5,+Centro,+62738+Oaxtepec,+Mor.&ftid=0x85ce6db9d17a6951:0x11fb4a81bb63452c',mi:0,min:0},
-    {nombre:'Hotel Hacienda Cocoyoc',tipo:'Hotel tipo hacienda',direccion:'Carretera Federal Cuernavaca-Cuautla Km 32.5, Centro Cocoyoc, 62736 Cocoyoc, Morelos, México',lat:18.8839194,lng:-98.9847647,fotos:['img/hotel-cocoyoc.jpg'],reservar:'https://www.trivago.com.mx/es-MX/srl?search=100-559551',ubicacion:'https://maps.google.com/maps?q=Hacienda+Cocoyoc+Hotel,+Carretera+Federal,+Cuernavaca-Cuautla+Km+32.5,+Centro+Cocoyoc,+62736+Cocoyoc,+Mor.&ftid=0x85ce6dde90f3c08d:0x2265bab3da07fee',mi:1.5,min:4}
+    {nombre:'Dorados Conventions & Resort',tipo:'Hospedaje en la sede del evento',direccion:'Carretera Cocoyoc Km 2.5, 62738 Oaxtepec, Morelos, México',lat:18.9020866,lng:-98.9812184,fotos:['img/hotel-salon.jpg','img/hotel-entrada.jpg'],wa:'https://wa.me/525535382117?text=Hola%2C%20vengo%20de%20la%20invitaci%C3%B3n%20de%20la%20boda%20de%20Humberto%20y%20Gemma%20(23%20de%20enero%20de%202027).%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20el%20hospedaje%20y%20el%20descuento%20para%20invitados.',nota:'Los invitados reciben un descuento al hospedarse en el hotel. Para informes sobre la reservación y el descuento, comunícate al <a href="tel:+525535382117">55 3538 2117</a>.',ubicacion:'https://maps.google.com/maps?q=Dorados+Conventions+%26+Resort,+Carretera,+Cocoyoc+-+Oaxtepec+Km+2.5,+Centro,+62738+Oaxtepec,+Mor.&ftid=0x85ce6db9d17a6951:0x11fb4a81bb63452c',mi:0,min:0},
+    {nombre:'Hotel Hacienda Cocoyoc',tipo:'Otra opción de hospedaje',direccion:'Carretera Federal Cuernavaca-Cuautla Km 32.5, Centro Cocoyoc, 62736 Cocoyoc, Morelos, México',lat:18.8839194,lng:-98.9847647,fotos:['img/hotel-cocoyoc.jpg'],ubicacion:'https://maps.google.com/maps?q=Hacienda+Cocoyoc+Hotel,+Carretera+Federal,+Cuernavaca-Cuautla+Km+32.5,+Centro+Cocoyoc,+62736+Cocoyoc,+Mor.&ftid=0x85ce6dde90f3c08d:0x2265bab3da07fee',mi:1.5,min:4}
   ];
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  function dist(h){return h.mi?(String(h.mi).replace('.',',')+' mi · '+h.min+' min a la recepción'):'En la sede de la recepción';}
+  function dist(h){return h.mi?(String(h.mi).replace('.',',')+' mi · '+h.min+' min a la recepción'):'En la sede del evento · Jardín Casarett';}
   function btns(h){
     var a=[];
-    if(h.reservar)a.push('<a class="hgh-btn solid" href="'+esc(h.reservar)+'" target="_blank" rel="noopener">Reservar</a>');
+    if(h.wa)a.push('<a class="hgh-btn solid" href="'+esc(h.wa)+'" target="_blank" rel="noopener">WhatsApp</a>');
     if(h.ubicacion)a.push('<a class="hgh-btn" href="'+esc(h.ubicacion)+'" target="_blank" rel="noopener">Cómo llegar</a>');
     return a.join('');
   }
@@ -1948,8 +1934,8 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
     var th=fotos.length>1?'<div class="hgh-thumbs">'+fotos.map(function(f,k){return '<button type="button" class="'+(k?'':'on')+'" data-f="'+esc(f)+'" aria-label="Foto '+(k+1)+'"><img src="'+esc(f)+'" alt="" width="46" height="46"></button>';}).join('')+'</div>':'';
     s.innerHTML=(fotos.length?'<div class="hgh-photo"><img src="'+esc(fotos[0])+'" alt="'+esc(h.nombre)+'" width="200" height="200" decoding="async"></div>':'')+th+
       '<span class="hgh-type">'+esc(h.tipo)+'</span><h3 class="hgh-name">'+esc(h.nombre)+'</h3>'+
-      '<p class="hgh-addr">'+esc(h.direccion)+'</p><p class="hgh-dist">'+dist(h)+'</p>'+
-      '<div class="hgh-btns'+(h.reservar&&h.ubicacion?'':' one')+'">'+btns(h)+'</div>';
+      '<p class="hgh-addr">'+esc(h.direccion)+'</p><p class="hgh-dist">'+dist(h)+'</p>'+(h.nota?'<p class="hgh-nota">'+h.nota+'</p>':'')+
+      '<div class="hgh-btns'+(h.wa&&h.ubicacion?'':' one')+'">'+btns(h)+'</div>';
     track.appendChild(s);
     var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','Hotel '+(i+1));dotsEl.appendChild(d);
     s.querySelectorAll('.hgh-thumbs button').forEach(function(b){
@@ -2008,7 +1994,8 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
     document.getElementById('hsName').textContent=h.nombre;
     document.getElementById('hsAddr').textContent=h.direccion;
     document.getElementById('hsDist').textContent=dist(h);
-    var b=document.getElementById('hsBtns');b.className='hgh-btns'+(h.reservar&&h.ubicacion?'':' one');
+    document.getElementById('hsNota').innerHTML=h.nota||'';
+    var b=document.getElementById('hsBtns');b.className='hgh-btns'+(h.wa&&h.ubicacion?'':' one');
     b.innerHTML=btns(h).replace('>Cómo llegar<','>Ver ubicación<');
     sheet.classList.add('on');hint.style.opacity=0;
     markers.forEach(function(m,k){var e=m.getElement();e&&e.firstChild&&e.firstChild.classList.toggle('on',k===i);});
@@ -2308,8 +2295,8 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
 /* ELYSIUM V6: mesh, siluetas y tablero */
 (function(){
   function $(id){return document.getElementById(id)}
-  var T={countdown:'m3',location:'m1',calendar:'m2',itinerary:'m1',lodging:'m4','kids-policy':'m3',gifts:'m4',album:'m2',dresscode:'m2',family:'m4',peliculas:'m3',rsvp:'m4',footer:'m1'};
-  var IV={location:'iv iv-t',calendar:'iv iv-b','kids-policy':'iv iv-t',gifts:'iv iv-b',dresscode:'iv iv-t',family:'iv iv-b'};
+  var T={countdown:'m3',location:'m1',calendar:'m2',itinerary:'m1',lodging:'m4',gifts:'m4',album:'m2',dresscode:'m2',family:'m4',peliculas:'m3',rsvp:'m4',footer:'m1'};
+  var IV={location:'iv iv-t',calendar:'iv iv-b',gifts:'iv iv-tb',dresscode:'iv iv-t',family:'iv iv-b'};
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     [].forEach.call(e.target.querySelectorAll(':scope>.mesh-bg,:scope>.sil'),function(n){n.classList.toggle('on',e.isIntersecting)})})},{rootMargin:'120px'});
   Object.keys(T).forEach(function(id){var s=$(id);if(!s)return;
@@ -2318,7 +2305,6 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
   /* ELYSIUM V8 · siluetas pop: [sección, nombre, estilo, restaurada]. Las de Gemini entran con _src/siluetas.py */
   var NUEVAS={anillo:1,castillo:1,delorean:1,mogwai:1,reloj:1,trex:1};
   [['countdown','delorean','bottom:10px;right:-30px;width:88%;opacity:.18',0],
-   ['calendar','anillo','bottom:92px;right:-52px;width:54%;opacity:.18',0],
    ['itinerary','trex','top:34px;right:-34px;width:96%;opacity:.17',0],
    ['location','castillo','top:88px;left:3%;width:94%;opacity:.24',0],
    ['gifts','condensador','top:22px;left:-20px;width:36%;opacity:.18',0],
@@ -2458,9 +2444,9 @@ window.LP_CONFIG={flareMini:'assets/flare-mini.webp',niebla:'185,162,108',borde:
 (function(){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('on',e.isIntersecting)})},{rootMargin:'80px'});
   [['countdown','estelas-base','top:0;bottom:0','53.5% 67.9%',.92,0,0],
+   ['gifts','bttf-torre','top:46px;bottom:0','center top',.96,1,0],
    ['location','lotr-anillo','bottom:0;height:680px','center bottom',.95,1,0],
    ['itinerary','jurasico-puerta','bottom:0;height:700px','center bottom',.6,0,1],
-   ['kids-policy','bttf-torre','top:46px;bottom:0','center top',.96,1,0],
    ['album','lotr-ciudadela','top:70px;bottom:-62px','center bottom',.8,0,0],
    ['family','jurasico-ambar','top:0;height:680px','center top',.96,1,0],
    ['rsvp','gremlins-luces','top:0;bottom:0','center bottom',.56,0,0]
